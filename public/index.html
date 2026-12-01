@@ -29,8 +29,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <!-- SheetJS for Multi-Sheet Excel Export -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- SheetJS (xlsx-js-style) for styled Multi-Sheet Excel Export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 
   <!-- Leaflet map for incident density analysis -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
@@ -91,7 +91,8 @@
           </div>
         </div>
 
-        <button type="button" id="resetSendBtn" class="btn-reset-send" onclick="sendAdminPasswordReset()">Send Reset Link</button>
+        <button type="button" id="resetSendBtn" class="btn-reset-send" onclick="sendAdminPasswordReset()">Send Reset
+          Link</button>
         <button type="button" class="btn-reset-back" onclick="toggleForgotPassword(false)">Back to Sign In</button>
       </div>
 
@@ -1105,7 +1106,9 @@
             userHtml = `<span style="color:var(--text-muted);">—</span>`;
           }
 
-          const indexHtml = `<span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);background:rgba(255,255,255,0.03);padding:2px 5px;border-radius:4px;border:1px solid var(--border-subtle);">${String(index + 1).padStart(2, '0')}</span>`;
+          const allIdx = allAlerts.indexOf(alert);
+          const chronologicalNo = allIdx >= 0 ? (allAlerts.length - allIdx) : (alerts.length - index);
+          const indexHtml = `<span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);background:rgba(255,255,255,0.03);padding:2px 5px;border-radius:4px;border:1px solid var(--border-subtle);">${String(chronologicalNo).padStart(2, '0')}</span>`;
 
           // Incident Details Helper
           const type = alert.accidentType;
@@ -1659,14 +1662,135 @@
       document.getElementById("confirmOverlay").classList.remove("show");
     }
 
-    // ── Excel Multi-Sheet Export ──
+    // ── Excel Multi-Sheet Export (Resolved Alerts Only) ──
     function exportExcel() {
-      if (!allAlerts || allAlerts.length === 0) {
-        alert("No emergency alerts available to export.");
+      const resolvedAlerts = (allAlerts || []).filter(
+        a => String(a.status || "").toLowerCase() === "resolved"
+      );
+      if (resolvedAlerts.length === 0) {
+        alert("No resolved emergency alerts available to export.");
         return;
       }
 
       const wb = XLSX.utils.book_new();
+      const generatedAt = new Date().toLocaleString();
+
+      // Order chronologically so the very first resolved alert is #1
+      const orderedAlerts = [...resolvedAlerts].reverse();
+
+      // Styling helpers for clean, review-ready Excel sheets (xlsx-js-style)
+      const borderThin = {
+        top: { style: "thin", color: { rgb: "CBD5E1" } },
+        bottom: { style: "thin", color: { rgb: "CBD5E1" } },
+        left: { style: "thin", color: { rgb: "CBD5E1" } },
+        right: { style: "thin", color: { rgb: "CBD5E1" } }
+      };
+      const titleBannerStyle = {
+        font: { name: "Calibri", sz: 14, bold: true, color: { rgb: "FFFFFF" } },
+        fill: { fgColor: { rgb: "991B1B" } },
+        alignment: { horizontal: "left", vertical: "center" }
+      };
+      const subBannerStyle = {
+        font: { name: "Calibri", sz: 10, italic: true, color: { rgb: "475569" } },
+        fill: { fgColor: { rgb: "F1F5F9" } },
+        alignment: { horizontal: "left", vertical: "center" }
+      };
+      const tableHeaderStyle = {
+        font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "FFFFFF" } },
+        fill: { fgColor: { rgb: "1E293B" } },
+        alignment: { horizontal: "center", vertical: "center", wrapText: true },
+        border: borderThin
+      };
+      const sectionHeaderStyle = {
+        font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "FFFFFF" } },
+        fill: { fgColor: { rgb: "334155" } },
+        alignment: { horizontal: "left", vertical: "center" },
+        border: borderThin
+      };
+
+      function styleDataSheet(ws, colCount, headerRowIdx, rowCount, centerCols, statusColIdx) {
+        ws["!merges"] = [
+          { s: { r: 0, c: 0 }, e: { r: 0, c: colCount - 1 } },
+          { s: { r: 1, c: 0 }, e: { r: 1, c: colCount - 1 } }
+        ];
+        ws["!autofilter"] = {
+          ref: XLSX.utils.encode_range({
+            s: { r: headerRowIdx, c: 0 },
+            e: { r: headerRowIdx + rowCount, c: colCount - 1 }
+          })
+        };
+
+        const rowsMeta = [{ hpt: 28 }, { hpt: 20 }, { hpt: 8 }, { hpt: 28 }];
+        for (let r = headerRowIdx + 1; r <= headerRowIdx + rowCount; r++) {
+          let maxLines = 1;
+          for (let c = 0; c < colCount; c++) {
+            const ref = XLSX.utils.encode_cell({ r, c });
+            const val = ws[ref] && ws[ref].v != null ? String(ws[ref].v) : "";
+            if (val.includes("\n")) {
+              const explicitLines = val.split("\n");
+              let wrappedCount = 0;
+              const colWch = (ws["!cols"] && ws["!cols"][c] && ws["!cols"][c].wch) ? ws["!cols"][c].wch : 25;
+              explicitLines.forEach(line => {
+                wrappedCount += Math.max(1, Math.ceil(line.length / Math.max(12, colWch - 2)));
+              });
+              if (wrappedCount > maxLines) maxLines = wrappedCount;
+            }
+          }
+          rowsMeta.push({ hpt: Math.max(24, Math.min(260, maxLines * 14 + 10)) });
+        }
+        ws["!rows"] = rowsMeta;
+
+        for (let c = 0; c < colCount; c++) {
+          const tRef = XLSX.utils.encode_cell({ r: 0, c });
+          if (ws[tRef]) ws[tRef].s = titleBannerStyle;
+          const sRef = XLSX.utils.encode_cell({ r: 1, c });
+          if (ws[sRef]) ws[sRef].s = subBannerStyle;
+          const hRef = XLSX.utils.encode_cell({ r: headerRowIdx, c });
+          if (ws[hRef]) ws[hRef].s = tableHeaderStyle;
+        }
+
+        for (let r = headerRowIdx + 1; r <= headerRowIdx + rowCount; r++) {
+          const isEven = (r - headerRowIdx) % 2 === 0;
+          const rowFill = { fgColor: { rgb: isEven ? "F8FAFC" : "FFFFFF" } };
+
+          for (let c = 0; c < colCount; c++) {
+            const ref = XLSX.utils.encode_cell({ r, c });
+            if (!ws[ref]) ws[ref] = { t: "s", v: "" };
+
+            let cellFill = rowFill;
+            let fontColor = "0F172A";
+            let isBold = false;
+
+            if (c === statusColIdx) {
+              const val = String(ws[ref].v || "").toLowerCase();
+              if (val.includes("active")) {
+                cellFill = { fgColor: { rgb: "FEE2E2" } };
+                fontColor = "991B1B";
+                isBold = true;
+              } else if (val.includes("deployed")) {
+                cellFill = { fgColor: { rgb: "FEF3C7" } };
+                fontColor = "92400E";
+                isBold = true;
+              } else if (val.includes("resolved")) {
+                cellFill = { fgColor: { rgb: "DCFCE7" } };
+                fontColor = "166534";
+                isBold = true;
+              }
+            }
+
+            ws[ref].s = {
+              font: { name: "Calibri", sz: 10, bold: isBold, color: { rgb: fontColor } },
+              fill: cellFill,
+              alignment: {
+                horizontal: centerCols.includes(c) ? "center" : "left",
+                vertical: "center",
+                wrapText: true
+              },
+              border: borderThin
+            };
+          }
+        }
+      }
 
       // Helpers
       function formatTs(val) {
@@ -1830,15 +1954,32 @@
 
       function getPatientSummary(patients) {
         if (!patients || patients.length === 0) return "No individual casualties filed";
-        return patients.map(p => {
-          const parts = [p.name];
-          if (p.age) parts.push(p.age + "yo");
-          if (p.bloodType) parts.push("Blood: " + p.bloodType);
-          if (p.levelOfConsciousness && p.levelOfConsciousness !== "—") parts.push("AVPU: " + p.levelOfConsciousness);
-          if (p.seizure === "Yes") parts.push("Seizure: Yes");
-          if (p.condition && p.condition !== "—") parts.push(p.condition);
-          return parts.join(" | ");
-        }).join("; ");
+        return patients.map((p, idx) => {
+          const lines = [];
+          const headerParts = [];
+          if (p.age) headerParts.push(p.age + " yrs");
+          if (p.phone) headerParts.push(p.phone);
+          const headerSuffix = headerParts.length > 0 ? " (" + headerParts.join(", ") + ")" : "";
+          lines.push("[Patient " + (idx + 1) + "] " + p.name + headerSuffix);
+
+          const clinical = [];
+          if (p.bloodType) clinical.push("Blood: " + p.bloodType);
+          if (p.levelOfConsciousness && p.levelOfConsciousness !== "—") clinical.push("AVPU: " + p.levelOfConsciousness);
+          if (p.seizure && p.seizure !== "—") clinical.push("Seizure: " + p.seizure);
+          if (clinical.length > 0) lines.push("  • Clinical: " + clinical.join(" | "));
+
+          if (p.allergies) lines.push("  • Allergies: " + p.allergies);
+          if (p.condition && p.condition !== "—") {
+            const cleanCond = p.bloodType
+              ? p.condition.replace(" [Blood: " + p.bloodType + "]", "").trim()
+              : p.condition;
+            if (cleanCond) lines.push("  • Condition: " + cleanCond);
+          }
+          if (p.emergencyContact) lines.push("  • Emergency Contact: " + p.emergencyContact);
+          if (p.address) lines.push("  • Address: " + p.address);
+
+          return lines.join("\n");
+        }).join("\n\n");
       }
 
       // Collect all patients across all alerts for Sheet 2
@@ -1865,8 +2006,9 @@
         "Resolution Notes"
       ];
 
-      const summaryRows = allAlerts.map((a, i) => {
-        const pts = getAlertPatients(a, i + 1);
+      const summaryRows = orderedAlerts.map((a, i) => {
+        const alertNo = i + 1;
+        const pts = getAlertPatients(a, alertNo);
         pts.forEach(p => allPatientsRegistry.push(p));
 
         const patientSummary = getPatientSummary(pts);
@@ -1875,7 +2017,7 @@
         const rPhone = a.reporterPhone || (profile.phone || "");
 
         return [
-          i + 1,
+          alertNo,
           formatTs(a.timestamp),
           formatStatus(a.status),
           a.accidentType || "General Emergency",
@@ -1895,26 +2037,34 @@
         ];
       });
 
-      const ws1 = XLSX.utils.aoa_to_sheet([summaryHeaders, ...summaryRows]);
+      const ws1Rows = [
+        ["BFP RESPONDO — RESOLVED EMERGENCY ALERTS REPORT"],
+        ["Generated: " + generatedAt + "   |   Resolved Alerts: " + orderedAlerts.length + "   |   Order: Oldest (#1) to Latest"],
+        [],
+        summaryHeaders,
+        ...summaryRows
+      ];
+      const ws1 = XLSX.utils.aoa_to_sheet(ws1Rows);
       ws1["!cols"] = [
-        { wch: 6 },   // No
+        { wch: 7 },   // No
         { wch: 22 },  // Date & Time
         { wch: 18 },  // Status
-        { wch: 16 },  // Accident Type
+        { wch: 18 },  // Accident Type
         { wch: 12 },  // Latitude
         { wch: 12 },  // Longitude
         { wch: 16 },  // Source
         { wch: 16 },  // Reporter Role
         { wch: 22 },  // Reporter Name
         { wch: 16 },  // Reporter Phone
-        { wch: 14 },  // Victims Count
-        { wch: 18 },  // Documented Patients
-        { wch: 45 },  // Patients Data (Clinical & Personal)
+        { wch: 13 },  // Victims Count
+        { wch: 15 },  // Documented Patients
+        { wch: 54 },  // Patients Data (Clinical & Personal)
         { wch: 24 },  // Nature of Injury
         { wch: 20 },  // Mode of Injury
         { wch: 26 },  // Voice Notes
         { wch: 24 }   // Resolution Notes
       ];
+      styleDataSheet(ws1, summaryHeaders.length, 3, summaryRows.length, [0, 2, 4, 5, 10, 11], 2);
       XLSX.utils.book_append_sheet(wb, ws1, "Alerts");
 
       // ── Sheet 2: Patient Records (Dedicated Clinical Triage Registry) ──
@@ -1956,13 +2106,20 @@
         p.seizure
       ]);
 
-      const ws2 = XLSX.utils.aoa_to_sheet([patientHeaders, ...patientRows]);
+      const ws2Rows = [
+        ["BFP RESPONDO — PATIENT & CASUALTY CLINICAL REGISTRY"],
+        ["Generated: " + generatedAt + "   |   Total Documented Patients: " + patientRows.length],
+        [],
+        patientHeaders,
+        ...patientRows
+      ];
+      const ws2 = XLSX.utils.aoa_to_sheet(ws2Rows);
       ws2["!cols"] = [
         { wch: 10 },  // Alert No
         { wch: 22 },  // Alert Date
         { wch: 18 },  // Alert Status
-        { wch: 16 },  // Accident Type
-        { wch: 12 },  // Patient No
+        { wch: 18 },  // Accident Type
+        { wch: 11 },  // Patient No
         { wch: 22 },  // Name
         { wch: 8 },   // Age
         { wch: 14 },  // Birthdate
@@ -1975,21 +2132,18 @@
         { wch: 28 },  // Condition
         { wch: 10 }   // Seizure
       ];
+      styleDataSheet(ws2, patientHeaders.length, 3, patientRows.length, [0, 2, 4, 6, 10, 15], 2);
       XLSX.utils.book_append_sheet(wb, ws2, "Patient Records");
 
-      // ── Sheet 3: Summary Statistics (Executive Metrics) ──
-      const active = allAlerts.filter(a => a.status === "active").length;
-      const deployed = allAlerts.filter(a => a.status === "deployed").length;
-      const resolved = allAlerts.filter(a => a.status === "resolved").length;
-      const spam = allAlerts.filter(a => a.status === "flagged_spam").length;
-      const totalCasualties = allAlerts.reduce((sum, a) => sum + (Number(a.countOfVictims) || 0), 0);
+      // ── Sheet 3: Summary Statistics (Executive Metrics for Resolved Report) ──
+      const totalCasualties = orderedAlerts.reduce((sum, a) => sum + (Number(a.countOfVictims) || 0), 0);
 
       const typeCounts = {};
       const roleCounts = {};
       const avpuCounts = { "Alert": 0, "Voice / Verbal": 0, "Pain": 0, "Unresponsive": 0 };
       let seizureCount = 0;
 
-      allAlerts.forEach(a => {
+      orderedAlerts.forEach(a => {
         if (a.accidentType) {
           typeCounts[a.accidentType] = (typeCounts[a.accidentType] || 0) + 1;
         }
@@ -2008,15 +2162,11 @@
       });
 
       const statsData = [
-        ["BFP EMERGENCY RESPONSE & DISPATCH REPORT"],
+        ["BFP RESOLVED EMERGENCY RESPONSE REPORT"],
         ["Generated", new Date().toLocaleString()],
         [""],
         ["OVERVIEW", "COUNT"],
-        ["Total Emergency Alerts", allAlerts.length],
-        ["Active Alerts (Pending Dispatch)", active],
-        ["Responders Deployed", deployed],
-        ["Resolved Emergencies", resolved],
-        ["Flagged as Spam", spam],
+        ["Total Resolved Alerts in Report", orderedAlerts.length],
         ["Total Reported Casualties", totalCasualties],
         ["Total Documented Patients", allPatientsRegistry.length],
         [""],
@@ -2032,7 +2182,30 @@
       ];
 
       const ws3 = XLSX.utils.aoa_to_sheet(statsData);
-      ws3["!cols"] = [{ wch: 36 }, { wch: 16 }];
+      ws3["!cols"] = [{ wch: 40 }, { wch: 18 }];
+      ws3["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 1 } }];
+      const ws3RowsMeta = [];
+      for (let r = 0; r < statsData.length; r++) {
+        ws3RowsMeta.push({ hpt: r === 0 ? 28 : 22 });
+        const label = String(statsData[r][0] || "");
+        const c0 = XLSX.utils.encode_cell({ r, c: 0 });
+        const c1 = XLSX.utils.encode_cell({ r, c: 1 });
+        if (r === 0) {
+          if (ws3[c0]) ws3[c0].s = titleBannerStyle;
+          if (ws3[c1]) ws3[c1] = { t: "s", v: "", s: titleBannerStyle };
+        } else if (r === 1) {
+          if (ws3[c0]) ws3[c0].s = subBannerStyle;
+          if (ws3[c1]) ws3[c1].s = subBannerStyle;
+        } else if (label === "OVERVIEW" || label === "ALERTS BY ACCIDENT TYPE" || label === "ALERTS BY REPORTER ROLE" || label === "PATIENT TRIAGE BY CONSCIOUSNESS (AVPU)") {
+          if (ws3[c0]) ws3[c0].s = sectionHeaderStyle;
+          if (ws3[c1]) ws3[c1].s = { ...sectionHeaderStyle, alignment: { horizontal: "center", vertical: "center" } };
+        } else if (label !== "") {
+          const fill = { fgColor: { rgb: r % 2 === 0 ? "F8FAFC" : "FFFFFF" } };
+          if (ws3[c0]) ws3[c0].s = { font: { name: "Calibri", sz: 10, color: { rgb: "0F172A" } }, fill, alignment: { horizontal: "left", vertical: "center" }, border: borderThin };
+          if (ws3[c1]) ws3[c1].s = { font: { name: "Calibri", sz: 10, bold: true, color: { rgb: "0F172A" } }, fill, alignment: { horizontal: "center", vertical: "center" }, border: borderThin };
+        }
+      }
+      ws3["!rows"] = ws3RowsMeta;
       XLSX.utils.book_append_sheet(wb, ws3, "Summary");
 
       // ── Sheet 4: Heatmap Coordinates (GIS Spatial Data) ──
@@ -2048,34 +2221,44 @@
         "Patients Summary"
       ];
 
-      const heatmapRows = allAlerts.filter(a => a.latitude != null && a.longitude != null).map((a, i) => {
-        const pts = getAlertPatients(a, i + 1);
-        const pSummary = pts.map(p => p.name + " (" + p.condition + ")").join("; ");
-        return [
-          i + 1,
-          formatTs(a.timestamp),
-          a.latitude,
-          a.longitude,
-          formatStatus(a.status),
-          a.accidentType || "General Emergency",
-          a.countOfVictims || pts.length,
-          a.natureOfInjury ?? "",
-          pSummary
-        ];
-      });
+      const heatmapRows = orderedAlerts.map((a, i) => ({ a, alertNo: i + 1 }))
+        .filter(item => item.a.latitude != null && item.a.longitude != null)
+        .map(({ a, alertNo }) => {
+          const pts = getAlertPatients(a, alertNo);
+          const pSummary = pts.map(p => p.name + " (" + p.condition + ")").join("; ");
+          return [
+            alertNo,
+            formatTs(a.timestamp),
+            a.latitude,
+            a.longitude,
+            formatStatus(a.status),
+            a.accidentType || "General Emergency",
+            a.countOfVictims || pts.length,
+            a.natureOfInjury ?? "",
+            pSummary
+          ];
+        });
 
-      const ws4 = XLSX.utils.aoa_to_sheet([heatmapHeaders, ...heatmapRows]);
+      const ws4Rows = [
+        ["BFP RESPONDO — HEATMAP & GIS COORDINATES"],
+        ["Generated: " + generatedAt + "   |   Mapped Incidents: " + heatmapRows.length],
+        [],
+        heatmapHeaders,
+        ...heatmapRows
+      ];
+      const ws4 = XLSX.utils.aoa_to_sheet(ws4Rows);
       ws4["!cols"] = [
-        { wch: 8 },   // Alert No
+        { wch: 10 },  // Alert No
         { wch: 22 },  // Date & Time
         { wch: 13 },  // Latitude
         { wch: 13 },  // Longitude
-        { wch: 16 },  // Status
-        { wch: 16 },  // Accident Type
+        { wch: 18 },  // Status
+        { wch: 18 },  // Accident Type
         { wch: 10 },  // Victims
         { wch: 22 },  // Nature of Injury
-        { wch: 38 }   // Patients Summary
+        { wch: 40 }   // Patients Summary
       ];
+      styleDataSheet(ws4, heatmapHeaders.length, 3, heatmapRows.length, [0, 2, 3, 4, 6], 4);
       XLSX.utils.book_append_sheet(wb, ws4, "Heatmap Data");
 
       const dateStr = new Date().toISOString().split("T")[0];
