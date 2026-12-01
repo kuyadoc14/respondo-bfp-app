@@ -57,33 +57,49 @@ public class FirstAidRepository {
     private void mergeWithDefaults(List<FirstAidItem> liveItems) {
         synchronized (cachedItems) {
             cachedItems.clear();
+            java.util.Set<String> seenIds = new java.util.HashSet<>();
+            java.util.Set<String> seenTitles = new java.util.HashSet<>();
             if (liveItems != null) {
-                cachedItems.addAll(liveItems);
+                for (FirstAidItem item : liveItems) {
+                    if (item == null) continue;
+                    String idKey = item.id != null ? item.id.trim().toLowerCase() : "";
+                    String titleKey = item.title != null ? item.title.trim().toLowerCase() : "";
+                    if ((!idKey.isEmpty() && seenIds.contains(idKey))
+                            || (!titleKey.isEmpty() && seenTitles.contains(titleKey))) {
+                        continue;
+                    }
+                    if (!idKey.isEmpty()) seenIds.add(idKey);
+                    if (!titleKey.isEmpty()) seenTitles.add(titleKey);
+                    cachedItems.add(item);
+                }
             }
-            ensureDefaultItem("Burns", "Emergency Care", "Immediate cooling and protective care for thermal, electrical, and chemical burns.", "🔥",
-                    java.util.Arrays.asList(
-                            "Cool the burn immediately under cool, gently running water for 10 to 20 minutes. Do not use ice, ice water, or greasy ointments.",
-                            "Remove restrictive items like rings, watches, or tight clothing around the burned area before swelling starts.",
-                            "Cover the burned area loosely with a sterile, non-stick dressing or clean cloth.",
-                            "Do not pop any blisters. Protect the skin from infection.",
-                            "Seek medical care or call BFP immediately for deep, large, chemical, or electrical burns."
-                    ));
-            ensureDefaultItem("CPR", "Life Support", "Cardiopulmonary resuscitation steps for an unresponsive person not breathing normally.", "❤️",
-                    java.util.Arrays.asList(
-                            "Check scene safety and check the victim for responsiveness.",
-                            "Call for emergency help or BFP immediately and get an AED if available.",
-                            "Place hands in the center of the chest and push hard and fast (100 to 120 compressions per minute).",
-                            "Allow the chest to fully recoil between compressions.",
-                            "If trained, deliver 2 rescue breaths after every 30 chest compressions. Continue until medical responders take over."
-                    ));
-            ensureDefaultItem("Choking", "Airway Obstruction", "Heimlich maneuver and back blows for someone who cannot breathe, cough, or speak.", "🫁",
-                    java.util.Arrays.asList(
-                            "Encourage coughing if the victim can still cough or speak.",
-                            "If airway is fully blocked, deliver 5 firm back blows between the shoulder blades.",
-                            "Perform 5 quick abdominal thrusts (Heimlich maneuver) just above the navel.",
-                            "Alternate 5 back blows and 5 abdominal thrusts until the object is expelled.",
-                            "If the victim becomes unconscious, lower to ground and begin CPR immediately."
-                    ));
+            // Only use hardcoded fallback defaults when Firestore has no guides yet
+            if (cachedItems.isEmpty()) {
+                ensureDefaultItem("Burns", "Emergency Care", "Immediate cooling and protective care for thermal, electrical, and chemical burns.", "🔥",
+                        java.util.Arrays.asList(
+                                "Cool the burn immediately under cool, gently running water for 10 to 20 minutes. Do not use ice, ice water, or greasy ointments.",
+                                "Remove restrictive items like rings, watches, or tight clothing around the burned area before swelling starts.",
+                                "Cover the burned area loosely with a sterile, non-stick dressing or clean cloth.",
+                                "Do not pop any blisters. Protect the skin from infection.",
+                                "Seek medical care or call BFP immediately for deep, large, chemical, or electrical burns."
+                        ));
+                ensureDefaultItem("CPR", "Life Support", "Cardiopulmonary resuscitation steps for an unresponsive person not breathing normally.", "❤️",
+                        java.util.Arrays.asList(
+                                "Check scene safety and check the victim for responsiveness.",
+                                "Call for emergency help or BFP immediately and get an AED if available.",
+                                "Place hands in the center of the chest and push hard and fast (100 to 120 compressions per minute).",
+                                "Allow the chest to fully recoil between compressions.",
+                                "If trained, deliver 2 rescue breaths after every 30 chest compressions. Continue until medical responders take over."
+                        ));
+                ensureDefaultItem("Choking", "Airway Obstruction", "Heimlich maneuver and back blows for someone who cannot breathe, cough, or speak.", "🫁",
+                        java.util.Arrays.asList(
+                                "Encourage coughing if the victim can still cough or speak.",
+                                "If airway is fully blocked, deliver 5 firm back blows between the shoulder blades.",
+                                "Perform 5 quick abdominal thrusts (Heimlich maneuver) just above the navel.",
+                                "Alternate 5 back blows and 5 abdominal thrusts until the object is expelled.",
+                                "If the victim becomes unconscious, lower to ground and begin CPR immediately."
+                        ));
+            }
         }
     }
 
@@ -131,7 +147,10 @@ public class FirstAidRepository {
 
                     mergeWithDefaults(newItems);
 
-                    List<FirstAidItem> snapshotCopy = new ArrayList<>(newItems);
+                    List<FirstAidItem> snapshotCopy;
+                    synchronized (cachedItems) {
+                        snapshotCopy = new ArrayList<>(cachedItems);
+                    }
                     mainHandler.post(() -> {
                         synchronized (callbacks) {
                             for (DataCallback cb : callbacks) {

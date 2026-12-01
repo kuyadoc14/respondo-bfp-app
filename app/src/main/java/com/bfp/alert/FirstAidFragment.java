@@ -32,7 +32,19 @@ public class FirstAidFragment extends Fragment {
     private final FirstAidRepository.DataCallback dataCallback = items -> {
         if (!isAdded() || getContext() == null || getView() == null) return;
         allItems.clear();
-        allItems.addAll(items);
+        java.util.Set<String> seenKeys = new java.util.HashSet<>();
+        if (items != null) {
+            for (FirstAidItem item : items) {
+                if (item == null) continue;
+                String key = (item.title != null && !item.title.trim().isEmpty())
+                        ? item.title.trim().toLowerCase()
+                        : (item.id != null ? item.id.trim().toLowerCase() : "");
+                if (!key.isEmpty() && !seenKeys.add(key)) {
+                    continue;
+                }
+                allItems.add(item);
+            }
+        }
 
         View currentView = getView();
         buildCategoryFilters(currentView);

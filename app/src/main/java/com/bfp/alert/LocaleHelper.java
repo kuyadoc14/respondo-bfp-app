@@ -68,7 +68,11 @@ public final class LocaleHelper {
         Locale.setDefault(locale);
 
         LocaleListCompat target = LocaleListCompat.forLanguageTags(normalized);
-        AppCompatDelegate.setApplicationLocales(target);
-        activity.recreate();
+        LocaleListCompat current = AppCompatDelegate.getApplicationLocales();
+        if (!target.equals(current)) {
+            AppCompatDelegate.setApplicationLocales(target);
+        } else {
+            activity.recreate();
+        }
     }
 }
