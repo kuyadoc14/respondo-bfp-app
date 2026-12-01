@@ -52,7 +52,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="RESPONDO WEARABLE"
+                android:text="@string/wearable_title"
                 android:textColor="#FFFFFF"
                 android:textSize="17sp"
                 android:textStyle="bold"
@@ -61,7 +61,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Direct Bluetooth Emergency Device"
+                android:text="@string/wearable_subtitle"
                 android:textColor="#888888"
                 android:textSize="12sp"
                 android:layout_marginTop="2dp"/>
@@ -96,7 +96,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="DISCONNECTED"
+                android:text="@string/status_disconnected"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -106,7 +106,7 @@
                 android:id="@+id/tvDeviceName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Respondo Wearable"
+                android:text="@string/wearable_name"
                 android:textColor="#888888"
                 android:textSize="12sp"/>
         </LinearLayout>
@@ -127,7 +127,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="MAC Address"
+                android:text="@string/label_mac_address"
                 android:textColor="#777777"
                 android:textSize="12sp"/>
 
@@ -135,7 +135,7 @@
                 android:id="@+id/tvDeviceMac"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="A0:DD:6C:74:BE:DC"
+                android:text="@string/val_mac_address"
                 android:textColor="#CCCCCC"
                 android:textSize="12sp"
                 android:typeface="monospace"/>
@@ -151,14 +151,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Connection Protocol"
+                android:text="@string/label_conn_protocol"
                 android:textColor="#777777"
                 android:textSize="12sp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Direct BLE GATT"
+                android:text="@string/val_ble_gatt"
                 android:textColor="#CCCCCC"
                 android:textSize="12sp"/>
         </LinearLayout>
@@ -176,7 +176,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="WEARABLE BUTTON CONTROLS"
+            android:text="@string/wearable_controls_header"
             android:textColor="#FF9800"
             android:textSize="11sp"
             android:textStyle="bold"
@@ -186,7 +186,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="• 1x Press: Instantly dispatches SOS alert to BFP"
+            android:text="@string/wearable_ctrl_1"
             android:textColor="#E0E0E0"
             android:textSize="12sp"
             android:layout_marginBottom="4dp"/>
@@ -194,7 +194,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="• Hold (2s): Confirms VICTIM (sends profile &amp; contacts)"
+            android:text="@string/wearable_ctrl_2"
             android:textColor="#E0E0E0"
             android:textSize="12sp"
             android:layout_marginBottom="4dp"/>
@@ -202,7 +202,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="• 2x Press: Confirms BYSTANDER (reporting for someone else)"
+            android:text="@string/wearable_ctrl_3"
             android:textColor="#E0E0E0"
             android:textSize="12sp"/>
     </LinearLayout>
@@ -212,7 +212,7 @@
         android:id="@+id/btnConnectToggle"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:text="CONNECT DIRECTLY"
+        android:text="@string/btn_connect_directly"
         android:textColor="#FFFFFF"
         android:textSize="13sp"
         android:textStyle="bold"
@@ -224,7 +224,7 @@
         android:id="@+id/btnOpenBluetoothSettings"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:text="PAIR IN PHONE SETTINGS"
+        android:text="@string/btn_pair_settings"
         android:textColor="#DDDDDD"
         android:textSize="13sp"
         android:backgroundTint="#282828"
@@ -235,7 +235,7 @@
         android:id="@+id/btnTestSos"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:text="TEST WEARABLE SOS"
+        android:text="@string/btn_test_wearable_sos"
         android:textColor="#FF6B00"
         android:textSize="13sp"
         android:stateListAnimator="@animator/btn_press_scale"

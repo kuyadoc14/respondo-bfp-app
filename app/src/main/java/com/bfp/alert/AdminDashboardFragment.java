@@ -204,7 +204,18 @@ public class AdminDashboardFragment extends Fragment implements OnMapReadyCallba
                         }
                     }
 
-                    tvAlertCount.setText("Active alerts: " + activeCount);
+                    tvAlertCount.setText(getString(R.string.admin_active_alerts, activeCount));
+                    View liveDot = getView() != null ? getView().findViewById(R.id.viewLiveDot) : null;
+                    if (liveDot != null) {
+                        if (activeCount > 0) {
+                            if (liveDot.getAnimation() == null) {
+                                liveDot.startAnimation(android.view.animation.AnimationUtils.loadAnimation(
+                                        requireContext(), R.anim.pulse_dot));
+                            }
+                        } else {
+                            liveDot.clearAnimation();
+                        }
+                    }
                     adapter.notifyDataSetChanged();
 
                     if (mapInitialized && googleMap != null) {

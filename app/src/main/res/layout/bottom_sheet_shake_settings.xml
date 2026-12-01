@@ -52,7 +52,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="SHAKE SOS GESTURE"
+                android:text="@string/shake_title"
                 android:textColor="#FFFFFF"
                 android:textSize="17sp"
                 android:textStyle="bold"
@@ -61,7 +61,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Instant Emergency Trigger by Shaking"
+                android:text="@string/shake_subtitle"
                 android:textColor="#888888"
                 android:textSize="12sp"
                 android:layout_marginTop="2dp"/>
@@ -87,7 +87,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Enable Shake Detection"
+                android:text="@string/shake_enable"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:textStyle="bold"/>
@@ -95,7 +95,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Dispatches emergency SOS upon shaking phone"
+                android:text="@string/shake_enable_desc"
                 android:textColor="#888888"
                 android:textSize="12sp"
                 android:layout_marginTop="2dp"/>
@@ -128,7 +128,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="DETECTION SCOPE"
+                android:text="@string/shake_scope_header"
                 android:textColor="#FF9800"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -144,7 +144,7 @@
                     android:id="@+id/rbScopeForeground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Only while Respondo is open"
+                    android:text="@string/shake_scope_foreground"
                     android:textColor="#E0E0E0"
                     android:textSize="13sp"/>
 
@@ -152,7 +152,7 @@
                     android:id="@+id/rbScopeBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Always (in background and when locked/screen-off)"
+                    android:text="@string/shake_scope_always"
                     android:textColor="#E0E0E0"
                     android:textSize="13sp"/>
             </RadioGroup>
@@ -161,7 +161,7 @@
                 android:id="@+id/tvWakeUpSensorNote"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="✓ Hardware wake-up accelerometer available for screen-off detection."
+                android:text="@string/shake_hw_available"
                 android:textColor="#81C784"
                 android:textSize="11sp"
                 android:layout_marginTop="8dp"
@@ -189,7 +189,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="SENSITIVITY THRESHOLD"
+                    android:text="@string/shake_sensitivity_header"
                     android:textColor="#FF9800"
                     android:textSize="11sp"
                     android:textStyle="bold"
@@ -199,7 +199,7 @@
                     android:id="@+id/tvThresholdDisplay"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="8.0 m/s² (Normal)"
+                    android:text="@string/shake_threshold_default"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
                     android:textStyle="bold"/>
@@ -222,14 +222,14 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="High sensitivity (gentle shake)"
+                    android:text="@string/shake_sens_high"
                     android:textColor="#777777"
                     android:textSize="11sp"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Firm shake only"
+                    android:text="@string/shake_sens_low"
                     android:textColor="#777777"
                     android:textSize="11sp"/>
             </LinearLayout>
@@ -247,7 +247,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="HOW IT WORKS"
+                android:text="@string/shake_how_header"
                 android:textColor="#FF9800"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -257,7 +257,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="• Firmly shake your phone back and forth 3 times.\n• Gentle pocket bumps and walking vibrations are automatically filtered.\n• Dispatches an emergency SOS directly to the BFP station with your GPS coordinates and profile."
+                android:text="@string/shake_how_body"
                 android:textColor="#CCCCCC"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp"/>
@@ -270,7 +270,7 @@
         android:id="@+id/btnSaveShakeSettings"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:text="APPLY SETTINGS"
+        android:text="@string/btn_apply_settings"
         android:textColor="#FFFFFF"
         android:textSize="13sp"
         android:textStyle="bold"

@@ -70,7 +70,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Accident Report"
+                        android:text="@string/accident_report_title"
                         android:textColor="@color/text_primary"
                         android:textSize="20sp"
                         android:textStyle="bold"/>
@@ -78,7 +78,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="SOS sent. Fill in details to help responders prepare."
+                        android:text="@string/report_subtitle"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:layout_marginTop="3dp"
@@ -156,7 +156,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="SOS alert sent to BFP"
+                    android:text="@string/report_sent_badge"
                     android:textColor="#059669"
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -183,7 +183,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="INCIDENT"
+                    android:text="@string/report_section_incident"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold"
@@ -218,7 +218,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Type of Accident"
+                    android:text="@string/report_type_accident"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold"/>
@@ -241,28 +241,28 @@
                     android:id="@+id/chipFire"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Fire"/>
+                    android:text="@string/chip_fire"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:id="@+id/chipMedical"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Medical"/>
+                    android:text="@string/chip_medical"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:id="@+id/chipVehicle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Vehicle"/>
+                    android:text="@string/chip_vehicle"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:id="@+id/chipOtherType"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Other"/>
+                    android:text="@string/chip_other"/>
 
             </com.google.android.material.chip.ChipGroup>
 
@@ -286,7 +286,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Count of Victims *"
+                    android:text="@string/report_count_victims"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold"/>
@@ -329,7 +329,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nature of Injury (optional)"
+                    android:text="@string/report_nature_injury"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold"/>
@@ -350,61 +350,61 @@
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Burns"/>
+                    android:text="@string/chip_burns"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Laceration"/>
+                    android:text="@string/chip_laceration"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Fracture"/>
+                    android:text="@string/chip_fracture"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Head Trauma"/>
+                    android:text="@string/chip_head_trauma"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Cardiac Arrest"/>
+                    android:text="@string/chip_cardiac_arrest"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Smoke Inhalation"/>
+                    android:text="@string/chip_smoke_inhalation"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sprain / Strain"/>
+                    android:text="@string/chip_sprain"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Drowning"/>
+                    android:text="@string/chip_drowning"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Poisoning"/>
+                    android:text="@string/chip_poisoning"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Other"/>
+                    android:text="@string/chip_other"/>
 
             </com.google.android.material.chip.ChipGroup>
 
@@ -428,7 +428,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Mode of Injury (optional)"
+                    android:text="@string/report_mode_injury"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold"/>
@@ -449,61 +449,61 @@
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Fire / Explosion"/>
+                    android:text="@string/chip_fire_explosion"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Fall"/>
+                    android:text="@string/chip_fall"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Vehicle Accident"/>
+                    android:text="@string/chip_vehicle_accident"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Physical Assault"/>
+                    android:text="@string/chip_assault"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Drowning / Submersion"/>
+                    android:text="@string/chip_drowning_sub"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Electrocution"/>
+                    android:text="@string/chip_electrocution"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Self-inflicted"/>
+                    android:text="@string/chip_self_inflicted"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Natural Cause"/>
+                    android:text="@string/chip_natural_cause"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Unknown"/>
+                    android:text="@string/chip_unknown"/>
 
                 <com.google.android.material.chip.Chip
                     style="@style/Widget.BFP.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Other"/>
+                    android:text="@string/chip_other"/>
 
             </com.google.android.material.chip.ChipGroup>
 
@@ -533,7 +533,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="PATIENTS"
+                    android:text="@string/report_section_patients"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold"
@@ -561,7 +561,7 @@
                 android:id="@+id/btnAddPatient"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text="Add Patient"
+                android:text="@string/btn_add_patient"
                 android:textAllCaps="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
@@ -630,7 +630,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Bystander Information"
+                        android:text="@string/bystander_info_title"
                         android:textColor="@color/text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold"/>
@@ -646,7 +646,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Share your contact info with BFP for verification and follow-up."
+                    android:text="@string/bystander_info_sub"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp"
                     android:lineSpacingExtra="2dp"
@@ -663,7 +663,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Full Name"
+                        android:text="@string/label_full_name"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -673,7 +673,7 @@
                         android:id="@+id/etBystanderName"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
-                        android:hint="Your Full Name"
+                        android:hint="@string/hint_your_full_name"
                         android:textColorHint="@color/text_hint"
                         android:textColor="@color/text_primary"
                         android:textSize="14sp"
@@ -686,7 +686,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Phone Number"
+                        android:text="@string/label_phone_number"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -696,7 +696,7 @@
                         android:id="@+id/etBystanderPhone"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
-                        android:hint="Your Phone Number"
+                        android:hint="@string/hint_your_phone_number"
                         android:textColorHint="@color/text_hint"
                         android:textColor="@color/text_primary"
                         android:textSize="14sp"
@@ -723,7 +723,7 @@
                 android:id="@+id/btnSubmitReport"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:text="Send Report to BFP"
+                android:text="@string/btn_send_report"
                 android:textAllCaps="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
@@ -742,7 +742,7 @@
                 android:id="@+id/btnSkipReport"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text="Skip for now"
+                android:text="@string/btn_skip_for_now"
                 android:textAllCaps="false"
                 android:textStyle="bold"
                 android:insetTop="0dp"

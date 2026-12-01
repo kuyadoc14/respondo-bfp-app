@@ -42,10 +42,16 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     private View btnContinueAnyway;
     private boolean isPermissionsFlowActive = false;
     private boolean isFragmentLoaded = false;
+    private android.app.Dialog devOptionsDialog = null;
+
+    @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(LocaleHelper.wrapContext(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
+        LocaleHelper.applySavedLocale(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         sensorManager = (SensorManager) getSystemService(SENSOR_SERVICE);
@@ -86,12 +92,72 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             btnContinueAnyway.setOnClickListener(v -> proceedToApp(false));
         }
 
+        if (isDeveloperOptionsEnabled()) {
+            showDeveloperOptionsBlockingDialog();
+            return;
+        }
+
         List<String> missing = getMissingPermissions();
         if (missing.isEmpty()) {
             proceedToApp(true);
         } else {
             holdOnStandbyForPermissions(missing);
         }
+    }
+
+    private boolean isDeveloperOptionsEnabled() {
+        return android.provider.Settings.Global.getInt(
+                getContentResolver(),
+                android.provider.Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,
+                0) == 1;
+    }
+
+    private void showDeveloperOptionsBlockingDialog() {
+        if (splashOverlay != null) {
+            splashOverlay.setVisibility(View.VISIBLE);
+            splashOverlay.setAlpha(1.0f);
+        }
+        if (devOptionsDialog != null && devOptionsDialog.isShowing()) {
+            return;
+        }
+        devOptionsDialog = RespondoNoticeDialog.create(
+                this,
+                RespondoNoticeDialog.Style.SECURITY,
+                getString(R.string.notice_badge_security),
+                getString(R.string.dev_options_title),
+                getString(R.string.dev_options_msg),
+                getString(R.string.dev_options_open_settings),
+                v -> {
+                    try {
+                        startActivity(new android.content.Intent(
+                                android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
+                    } catch (Exception e) {
+                        startActivity(new android.content.Intent(
+                                android.provider.Settings.ACTION_SETTINGS));
+                    }
+                },
+                getString(R.string.dev_options_check_again),
+                v -> {
+                    if (isDeveloperOptionsEnabled()) {
+                        android.widget.Toast.makeText(
+                                this,
+                                R.string.dev_options_still_on,
+                                android.widget.Toast.LENGTH_SHORT).show();
+                    } else {
+                        if (devOptionsDialog != null) devOptionsDialog.dismiss();
+                        devOptionsDialog = null;
+                        List<String> missing = getMissingPermissions();
+                        if (missing.isEmpty()) {
+                            proceedToApp(true);
+                        } else {
+                            holdOnStandbyForPermissions(missing);
+                        }
+                    }
+                },
+                false,
+                null
+        );
+        devOptionsDialog.show();
     }
 
     private List<String> getMissingPermissions() {
@@ -142,7 +208,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         if (btnGrantPermissions != null) btnGrantPermissions.setVisibility(View.GONE);
         if (btnContinueAnyway != null) btnContinueAnyway.setVisibility(View.GONE);
         if (splashStatusText != null) {
-            splashStatusText.setText("Waiting for permissions...");
+            splashStatusText.setText(getString(R.string.splash_waiting_permissions));
         }
 
         new Handler(Looper.getMainLooper()).postDelayed(this::requestAppPermissions, 300);
@@ -155,7 +221,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             if (btnGrantPermissions != null) btnGrantPermissions.setVisibility(View.GONE);
             if (btnContinueAnyway != null) btnContinueAnyway.setVisibility(View.GONE);
             if (splashStatusText != null) {
-                splashStatusText.setText("Please allow permissions to continue...");
+                splashStatusText.setText(getString(R.string.splash_please_allow));
             }
             requestPermissions(missing.toArray(new String[0]), REQUEST_CODE_PERMISSIONS);
         } else {
@@ -194,13 +260,13 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             List<String> stillMissing = getMissingPermissions();
             if (stillMissing.isEmpty()) {
                 if (splashStatusText != null) {
-                    splashStatusText.setText("Ready!");
+                    splashStatusText.setText(getString(R.string.splash_ready));
                 }
                 new Handler(Looper.getMainLooper()).postDelayed(() -> proceedToApp(true), 200);
             } else {
                 if (splashProgress != null) splashProgress.setVisibility(View.GONE);
                 if (splashStatusText != null) {
-                    splashStatusText.setText("Location and Bluetooth permissions allow BFP responders to locate you in emergencies.");
+                    splashStatusText.setText(getString(R.string.splash_missing_msg));
                 }
                 if (btnGrantPermissions != null) btnGrantPermissions.setVisibility(View.VISIBLE);
                 if (btnContinueAnyway != null) btnContinueAnyway.setVisibility(View.VISIBLE);
@@ -211,6 +277,21 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     @Override
     protected void onResume() {
         super.onResume();
+        if (isDeveloperOptionsEnabled()) {
+            showDeveloperOptionsBlockingDialog();
+            return;
+        }
+        if (devOptionsDialog != null && devOptionsDialog.isShowing()) {
+            devOptionsDialog.dismiss();
+            devOptionsDialog = null;
+            List<String> missing = getMissingPermissions();
+            if (missing.isEmpty()) {
+                proceedToApp(true);
+            } else {
+                holdOnStandbyForPermissions(missing);
+            }
+            return;
+        }
         if (!isPermissionsFlowActive) {
             BLESOSService.start(this);
             refreshShakeDetection();

@@ -1,14 +1,14 @@
 package com.bfp.alert;
 
+import android.app.Dialog;
 import android.content.Context;
 import android.text.InputType;
 import android.util.Patterns;
+import android.view.ViewGroup;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
-
+import com.google.android.material.button.MaterialButton;
 import com.google.firebase.auth.FirebaseAuth;
 
 /**
@@ -23,59 +23,70 @@ public final class PasswordResetHelper {
         if (context == null || auth == null) return;
 
         float density = context.getResources().getDisplayMetrics().density;
-        int padH = Math.round(20 * density);
-        int padV = Math.round(12 * density);
-
-        LinearLayout container = new LinearLayout(context);
-        container.setOrientation(LinearLayout.VERTICAL);
-        container.setPadding(padH, padV, padH, 0);
+        int padH = Math.round(14 * density);
 
         EditText etResetEmail = new EditText(context);
         etResetEmail.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        etResetEmail.setHint("Enter your registered email");
+        etResetEmail.setHint(context.getString(R.string.reset_pwd_hint));
         etResetEmail.setSingleLine(true);
+        etResetEmail.setBackgroundResource(R.drawable.bg_input_modern);
+        etResetEmail.setPadding(padH, Math.round(12 * density), padH, Math.round(12 * density));
+        etResetEmail.setTextSize(14f);
+        etResetEmail.setTextColor(context.getResources().getColor(R.color.text_primary));
+        etResetEmail.setHintTextColor(context.getResources().getColor(R.color.text_hint));
+        etResetEmail.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                Math.round(48 * density)));
         if (prefilledEmail != null && !prefilledEmail.trim().isEmpty()) {
             etResetEmail.setText(prefilledEmail.trim());
             etResetEmail.setSelection(etResetEmail.getText().length());
         }
-        container.addView(etResetEmail);
 
-        AlertDialog dialog = new AlertDialog.Builder(context)
-                .setTitle("Reset Password")
-                .setMessage("Enter your account email address and we'll send you a password reset link.")
-                .setView(container)
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Send Link", null)
-                .create();
+        final Dialog[] holder = new Dialog[1];
+        holder[0] = RespondoNoticeDialog.create(
+                context,
+                RespondoNoticeDialog.Style.INFO,
+                context.getString(R.string.notice_badge_account),
+                context.getString(R.string.reset_pwd_title),
+                context.getString(R.string.reset_pwd_msg),
+                context.getString(R.string.reset_pwd_send),
+                v -> {
+                    String email = etResetEmail.getText().toString().trim();
+                    if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                        etResetEmail.setError(context.getString(R.string.reset_pwd_invalid));
+                        etResetEmail.requestFocus();
+                        return;
+                    }
 
-        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String email = etResetEmail.getText().toString().trim();
-            if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                etResetEmail.setError("Please enter a valid email address");
-                etResetEmail.requestFocus();
-                return;
-            }
+                    MaterialButton btnPrimary = holder[0].findViewById(R.id.btnNoticePrimary);
+                    if (btnPrimary != null) {
+                        btnPrimary.setEnabled(false);
+                        btnPrimary.setText(R.string.reset_pwd_sending);
+                    }
 
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("Sending...");
-
-            auth.sendPasswordResetEmail(email)
-                    .addOnSuccessListener(unused -> {
-                        dialog.dismiss();
-                        Toast.makeText(
-                                context,
-                                "Password reset link sent to " + email + ". Check your inbox or spam folder.",
-                                Toast.LENGTH_LONG
-                        ).show();
-                    })
-                    .addOnFailureListener(e -> {
-                        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(true);
-                        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("Send Link");
-                        String msg = e.getMessage() != null ? e.getMessage() : "Failed to send reset email.";
-                        Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
-                    });
-        }));
-
-        dialog.show();
+                    auth.sendPasswordResetEmail(email)
+                            .addOnSuccessListener(unused -> {
+                                if (holder[0] != null) holder[0].dismiss();
+                                Toast.makeText(
+                                        context,
+                                        context.getString(R.string.reset_pwd_sent, email),
+                                        Toast.LENGTH_LONG
+                                ).show();
+                            })
+                            .addOnFailureListener(e -> {
+                                if (btnPrimary != null) {
+                                    btnPrimary.setEnabled(true);
+                                    btnPrimary.setText(R.string.reset_pwd_send);
+                                }
+                                String msg = e.getMessage() != null ? e.getMessage() : "Failed to send reset email.";
+                                Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
+                            });
+                },
+                context.getString(R.string.btn_cancel),
+                null,
+                true,
+                etResetEmail
+        );
+        holder[0].show();
     }
 }

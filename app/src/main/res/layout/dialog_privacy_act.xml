@@ -53,7 +53,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Data Privacy Agreement"
+                android:text="@string/privacy_title"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold"/>
@@ -61,7 +61,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Republic Act No. 10173 (Data Privacy Act of 2012)"
+                android:text="@string/privacy_subtitle"
                 android:textColor="@color/primary"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -96,7 +96,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="1. Collection of Sensitive Personal Information"
+                android:text="@string/privacy_s1_title"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -105,7 +105,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Under Section 13 of the Philippine Data Privacy Act (RA 10173), health information such as blood type, known allergies, pre-existing medical conditions, and emergency contact details are classified as Sensitive Personal Information. BFP Respondo collects these details solely on a voluntary basis."
+                android:text="@string/privacy_s1_body"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp"
@@ -115,7 +115,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="2. Purpose of Processing"
+                android:text="@string/privacy_s2_title"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -124,7 +124,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Your emergency profile is processed strictly for emergency dispatch and medical triage. When an SOS alert is transmitted, authorized Bureau of Fire Protection responders receive this information to deliver life-saving interventions."
+                android:text="@string/privacy_s2_body"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp"
@@ -134,7 +134,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="3. Data Retention and Security"
+                android:text="@string/privacy_s3_title"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -143,7 +143,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Your medical profile is stored locally on this device in encrypted private storage, and in Google Cloud Firestore if linked to an authenticated account. Respondo enforces industry-standard access control and never sells or discloses your information to unauthorized third parties."
+                android:text="@string/privacy_s3_body"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp"
@@ -153,7 +153,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="4. Your Rights as a Data Subject"
+                android:text="@string/privacy_s4_title"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -162,7 +162,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Under RA 10173, you retain the full right to:\n• Access, inspect, and update your profile anytime in this app.\n• Delete or withdraw your medical profile at will.\n• Withhold medical data without forfeiting emergency SOS button functionality."
+                android:text="@string/privacy_s4_body"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp"
@@ -196,7 +196,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="I have read, understood, and voluntarily agree to the collection and processing of my emergency medical details pursuant to RA 10173."
+            android:text="@string/privacy_checkbox"
             android:textColor="@color/text_primary"
             android:textSize="12sp"
             android:lineSpacingExtra="2dp"/>
@@ -208,7 +208,7 @@
         android:id="@+id/btnAgreePrivacy"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:text="I Agree &amp; Proceed"
+        android:text="@string/btn_agree_proceed"
         android:textAllCaps="false"
         android:insetTop="0dp"
         android:insetBottom="0dp"
@@ -226,7 +226,7 @@
         android:id="@+id/btnDeclinePrivacy"
         android:layout_width="match_parent"
         android:layout_height="46dp"
-        android:text="Decline / Back"
+        android:text="@string/btn_decline_back"
         android:textAllCaps="false"
         android:textStyle="bold"
         android:insetTop="0dp"

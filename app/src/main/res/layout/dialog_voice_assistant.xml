@@ -57,7 +57,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="BFP AI Assistant"
+                android:text="@string/ai_title"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold"/>
@@ -65,7 +65,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Powered by Groq AI"
+                android:text="@string/ai_subtitle"
                 android:textColor="@color/text_hint"
                 android:textSize="11sp"/>
 
@@ -116,7 +116,7 @@
                 android:id="@+id/tvAssistantResponse"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Hello! I am your BFP AI assistant. How can I help you today?"
+                android:text="@string/ai_greeting"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:lineSpacingExtra="4dp"/>
@@ -134,7 +134,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Thinking"
+                    android:text="@string/ai_thinking"
                     android:textColor="@color/text_hint"
                     android:textSize="12sp"
                     android:layout_marginEnd="8dp"/>
@@ -168,7 +168,7 @@
         android:id="@+id/tvMicStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Tap the mic to speak"
+        android:text="@string/ai_tap_mic"
         android:textColor="@color/text_secondary"
         android:textSize="13sp"
         android:gravity="center"
@@ -232,7 +232,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="QUICK COMMANDS"
+        android:text="@string/ai_quick_commands"
         android:textColor="@color/text_hint"
         android:textSize="10sp"
         android:textStyle="bold"
@@ -256,7 +256,7 @@
                 android:id="@+id/chipSOS"
                 android:layout_width="wrap_content"
                 android:layout_height="38dp"
-                android:text="🚨  SOS Alert"
+                android:text="@string/ai_cmd_sos"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -275,7 +275,7 @@
                 android:id="@+id/chipFirstAid"
                 android:layout_width="wrap_content"
                 android:layout_height="38dp"
-                android:text="🩺  First Aid"
+                android:text="@string/ai_cmd_first_aid"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -294,7 +294,7 @@
                 android:id="@+id/chipCPR"
                 android:layout_width="wrap_content"
                 android:layout_height="38dp"
-                android:text="❤️  CPR Steps"
+                android:text="@string/ai_cmd_cpr"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -313,7 +313,7 @@
                 android:id="@+id/chipCall"
                 android:layout_width="wrap_content"
                 android:layout_height="38dp"
-                android:text="📞  Call BFP"
+                android:text="@string/ai_cmd_call"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold"

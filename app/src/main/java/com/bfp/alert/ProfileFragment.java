@@ -20,6 +20,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 import com.google.firebase.auth.FirebaseAuth;
@@ -74,6 +75,37 @@ public class ProfileFragment extends Fragment {
         adminLoginCardContainer = view.findViewById(R.id.adminLoginCardContainer);
 
         // Account Views
+        TextView btnLangEnglish = view.findViewById(R.id.btnLangEnglish);
+        TextView btnLangTagalog = view.findViewById(R.id.btnLangTagalog);
+        if (btnLangEnglish != null && btnLangTagalog != null) {
+            boolean isTagalog = LocaleHelper.isTagalog(requireContext());
+            if (isTagalog) {
+                btnLangTagalog.setBackgroundResource(R.drawable.card_bg);
+                btnLangTagalog.setTextColor(getResources().getColor(R.color.text_primary));
+                btnLangTagalog.setTypeface(null, android.graphics.Typeface.BOLD);
+                btnLangEnglish.setBackground(null);
+                btnLangEnglish.setTextColor(getResources().getColor(R.color.text_secondary));
+                btnLangEnglish.setTypeface(null, android.graphics.Typeface.NORMAL);
+            } else {
+                btnLangEnglish.setBackgroundResource(R.drawable.card_bg);
+                btnLangEnglish.setTextColor(getResources().getColor(R.color.text_primary));
+                btnLangEnglish.setTypeface(null, android.graphics.Typeface.BOLD);
+                btnLangTagalog.setBackground(null);
+                btnLangTagalog.setTextColor(getResources().getColor(R.color.text_secondary));
+                btnLangTagalog.setTypeface(null, android.graphics.Typeface.NORMAL);
+            }
+            btnLangEnglish.setOnClickListener(v -> {
+                if (LocaleHelper.isTagalog(requireContext())) {
+                    LocaleHelper.setLanguage(requireActivity(), LocaleHelper.LANG_EN);
+                }
+            });
+            btnLangTagalog.setOnClickListener(v -> {
+                if (!LocaleHelper.isTagalog(requireContext())) {
+                    LocaleHelper.setLanguage(requireActivity(), LocaleHelper.LANG_TL);
+                }
+            });
+        }
+
         tvAccountStatusTitle = view.findViewById(R.id.tvAccountStatusTitle);
         tvAccountStatusSubtitle = view.findViewById(R.id.tvAccountStatusSubtitle);
         btnUserAuthAction = view.findViewById(R.id.btnUserAuthAction);
@@ -186,13 +218,13 @@ public class ProfileFragment extends Fragment {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user != null) {
             String email = user.getEmail() != null ? user.getEmail() : "Authenticated User";
-            tvAccountStatusTitle.setText("Account: " + email);
-            tvAccountStatusSubtitle.setText("Profile synced with BFP cloud database.");
-            btnUserAuthAction.setText("Sign Out");
+            tvAccountStatusTitle.setText(getString(R.string.account_signed_in_prefix, email));
+            tvAccountStatusSubtitle.setText(R.string.account_synced_desc);
+            btnUserAuthAction.setText(R.string.btn_sign_out);
         } else {
-            tvAccountStatusTitle.setText("Not signed in");
-            tvAccountStatusSubtitle.setText("Profile stored locally. Sign in to sync across devices.");
-            btnUserAuthAction.setText("Sign In / Register");
+            tvAccountStatusTitle.setText(R.string.account_not_signed_in);
+            tvAccountStatusSubtitle.setText(R.string.account_local_desc);
+            btnUserAuthAction.setText(R.string.btn_sign_in_register);
         }
     }
 
@@ -385,6 +417,11 @@ public class ProfileFragment extends Fragment {
         BottomSheetDialog dialog = new BottomSheetDialog(requireContext(), R.style.Theme_BFPAlert_BottomSheet);
         View sheet = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_user_auth, null);
         dialog.setContentView(sheet);
+        dialog.setOnShowListener(d -> {
+            BottomSheetBehavior<?> behavior = dialog.getBehavior();
+            behavior.setSkipCollapsed(true);
+            behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+        });
 
         TextView tabSignIn = sheet.findViewById(R.id.tabSignIn);
         TextView tabRegister = sheet.findViewById(R.id.tabRegister);
@@ -410,7 +447,11 @@ public class ProfileFragment extends Fragment {
             tabRegister.setTextColor(getResources().getColor(R.color.text_secondary));
             tabRegister.setBackground(null);
             btnSubmit.setText("Sign In");
-            if (tvForgotPassword != null) tvForgotPassword.setVisibility(View.VISIBLE);
+            if (tvForgotPassword != null) {
+                tvForgotPassword.setVisibility(View.VISIBLE);
+                tvForgotPassword.setAlpha(1f);
+                tvForgotPassword.setClickable(true);
+            }
             tvError.setVisibility(View.GONE);
         });
 
@@ -421,7 +462,10 @@ public class ProfileFragment extends Fragment {
             tabSignIn.setTextColor(getResources().getColor(R.color.text_secondary));
             tabSignIn.setBackground(null);
             btnSubmit.setText("Create Account");
-            if (tvForgotPassword != null) tvForgotPassword.setVisibility(View.GONE);
+            if (tvForgotPassword != null) {
+                tvForgotPassword.setVisibility(View.INVISIBLE);
+                tvForgotPassword.setClickable(false);
+            }
             tvError.setVisibility(View.GONE);
         });
 

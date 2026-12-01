@@ -27,7 +27,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="User Profile"
+                android:text="@string/profile_title"
                 android:textColor="@color/white"
                 android:textSize="22sp"
                 android:textStyle="bold"/>
@@ -35,7 +35,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Emergency Medical Profile &amp; Responder Data"
+                android:text="@string/profile_subtitle"
                 android:textColor="#FFD7D7"
                 android:textSize="12sp"
                 android:layout_marginTop="2dp"/>
@@ -56,6 +56,72 @@
                 android:paddingEnd="20dp"
                 android:paddingTop="16dp"
                 android:paddingBottom="40dp">
+
+                <!-- Language / Wika Selector Card -->
+                <LinearLayout
+                    android:id="@+id/cardLanguage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/card_bg"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:layout_marginBottom="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/language_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/language_subtitle"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="12dp"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_chip"
+                        android:orientation="horizontal"
+                        android:padding="3dp">
+
+                        <TextView
+                            android:id="@+id/btnLangEnglish"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:text="English"
+                            android:gravity="center"
+                            android:textColor="@color/text_primary"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:background="@drawable/card_bg"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:stateListAnimator="@animator/btn_press_scale"/>
+
+                        <TextView
+                            android:id="@+id/btnLangTagalog"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:text="Tagalog"
+                            android:gravity="center"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:stateListAnimator="@animator/btn_press_scale"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
 
                 <!-- Account Status Card -->
                 <LinearLayout
@@ -91,7 +157,7 @@
                                 android:id="@+id/tvAccountStatusTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Not signed in"
+                                android:text="@string/account_not_signed_in"
                                 android:textColor="@color/text_primary"
                                 android:textSize="14sp"
                                 android:textStyle="bold"/>
@@ -100,7 +166,7 @@
                                 android:id="@+id/tvAccountStatusSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Profile is stored on this phone. Sign in to sync across devices."
+                                android:text="@string/account_local_desc"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp"
                                 android:layout_marginTop="1dp"/>
@@ -113,7 +179,7 @@
                         android:id="@+id/btnUserAuthAction"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
-                        android:text="Sign In / Register"
+                        android:text="@string/btn_sign_in_register"
                         android:textAllCaps="false"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
@@ -140,7 +206,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Emergency Medical Details"
+                        android:text="@string/profile_medical_header"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold"/>
@@ -148,7 +214,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Auto-filled when you trigger SOS alone or as a victim."
+                        android:text="@string/profile_medical_sub"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginTop="2dp"
@@ -183,7 +249,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Data Privacy Act Consent Required"
+                                android:text="@string/privacy_required_title"
                                 android:textColor="@color/text_primary"
                                 android:textSize="13sp"
                                 android:textStyle="bold"/>
@@ -193,7 +259,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Pursuant to Republic Act No. 10173 (Data Privacy Act of 2012), storing sensitive health and medical data requires your explicit consent for emergency response usage."
+                            android:text="@string/privacy_required_desc"
                             android:textColor="@color/text_secondary"
                             android:textSize="11.5sp"
                             android:lineSpacingExtra="2dp"
@@ -203,7 +269,7 @@
                             android:id="@+id/btnReviewPrivacy"
                             android:layout_width="match_parent"
                             android:layout_height="42dp"
-                            android:text="Review &amp; Agree to RA 10173"
+                            android:text="@string/btn_review_ra10173"
                             android:textAllCaps="false"
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
@@ -243,7 +309,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="RA 10173 Data Privacy Consent Accepted"
+                            android:text="@string/privacy_accepted_label"
                             android:textColor="#34C759"
                             android:textSize="11.5sp"
                             android:textStyle="bold"/>
@@ -252,7 +318,7 @@
                             android:id="@+id/btnViewPrivacyPolicy"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="View Terms"
+                            android:text="@string/btn_view_terms"
                             android:textColor="@color/primary"
                             android:textSize="11sp"
                             android:textStyle="bold"
@@ -275,7 +341,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Full Name"
+                        android:text="@string/label_full_name"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginBottom="4dp"/>
@@ -284,7 +350,7 @@
                         android:id="@+id/etProfileName"
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
-                        android:hint="e.g. Juan Dela Cruz"
+                        android:hint="@string/hint_full_name"
                         android:textColorHint="@color/text_hint"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
@@ -298,7 +364,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Mobile Phone"
+                        android:text="@string/label_mobile_phone"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginBottom="4dp"/>
@@ -307,7 +373,7 @@
                         android:id="@+id/etProfilePhone"
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
-                        android:hint="+63 9XX XXX XXXX"
+                        android:hint="@string/hint_mobile_phone"
                         android:textColorHint="@color/text_hint"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
@@ -334,7 +400,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Age"
+                                android:text="@string/label_age"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp"
                                 android:layout_marginBottom="4dp"/>
@@ -343,7 +409,7 @@
                                 android:id="@+id/etProfileAge"
                                 android:layout_width="match_parent"
                                 android:layout_height="44dp"
-                                android:hint="Age"
+                                android:hint="@string/label_age"
                                 android:textColorHint="@color/text_hint"
                                 android:textColor="@color/text_primary"
                                 android:textSize="13sp"
@@ -363,7 +429,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Birthdate"
+                                android:text="@string/label_birthdate"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp"
                                 android:layout_marginBottom="4dp"/>
@@ -372,7 +438,7 @@
                                 android:id="@+id/etProfileBirthdate"
                                 android:layout_width="match_parent"
                                 android:layout_height="44dp"
-                                android:hint="YYYY-MM-DD"
+                                android:hint="@string/hint_birthdate"
                                 android:textColorHint="@color/text_hint"
                                 android:textColor="@color/text_primary"
                                 android:textSize="13sp"
@@ -389,7 +455,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Address / Barangay"
+                        android:text="@string/label_address_barangay"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginBottom="4dp"/>
@@ -398,7 +464,7 @@
                         android:id="@+id/etProfileAddress"
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
-                        android:hint="House No., Street, Barangay, Municipality"
+                        android:hint="@string/hint_address_full"
                         android:textColorHint="@color/text_hint"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
@@ -412,7 +478,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Blood Type"
+                        android:text="@string/label_blood_type"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginBottom="4dp"/>
@@ -421,7 +487,7 @@
                         android:id="@+id/etProfileBloodType"
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
-                        android:hint="e.g. O+, A+, B+, AB-"
+                        android:hint="@string/hint_blood_type"
                         android:textColorHint="@color/text_hint"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
@@ -435,7 +501,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Known Allergies"
+                        android:text="@string/label_allergies"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginBottom="4dp"/>
@@ -444,7 +510,7 @@
                         android:id="@+id/etProfileAllergies"
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
-                        android:hint="e.g. Penicillin, Aspirin, Seafood"
+                        android:hint="@string/hint_allergies"
                         android:textColorHint="@color/text_hint"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
@@ -458,7 +524,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Medical Conditions / Special Needs"
+                        android:text="@string/label_conditions"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginBottom="4dp"/>
@@ -467,7 +533,7 @@
                         android:id="@+id/etProfileConditions"
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
-                        android:hint="e.g. Asthma, Diabetes, Hypertension, Wheelchair"
+                        android:hint="@string/hint_conditions"
                         android:textColorHint="@color/text_hint"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
@@ -481,7 +547,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Emergency Contact Person"
+                        android:text="@string/label_emergency_person"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginBottom="4dp"/>
@@ -490,7 +556,7 @@
                         android:id="@+id/etProfileEmergencyName"
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
-                        android:hint="Contact name (e.g. Spouse, Parent)"
+                        android:hint="@string/hint_emergency_person"
                         android:textColorHint="@color/text_hint"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
@@ -504,7 +570,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Emergency Contact Phone"
+                        android:text="@string/label_emergency_phone"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginBottom="4dp"/>
@@ -513,7 +579,7 @@
                         android:id="@+id/etProfileEmergencyPhone"
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
-                        android:hint="Emergency contact phone number"
+                        android:hint="@string/hint_emergency_phone"
                         android:textColorHint="@color/text_hint"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
@@ -528,7 +594,7 @@
                         android:id="@+id/btnSaveProfile"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
-                        android:text="Save Emergency Profile"
+                        android:text="@string/btn_save_profile"
                         android:textAllCaps="false"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
@@ -576,7 +642,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="BFP Administration"
+                                android:text="@string/admin_section_title"
                                 android:textColor="@color/text_primary"
                                 android:textSize="14sp"
                                 android:textStyle="bold"/>
@@ -584,7 +650,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Authorized personnel dashboard &amp; live monitor"
+                                android:text="@string/admin_section_desc"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="11sp"/>
 
@@ -596,7 +662,7 @@
                         android:id="@+id/btnGoToAdmin"
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
-                        android:text="Admin Portal Login"
+                        android:text="@string/btn_admin_portal_login"
                         android:textAllCaps="false"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"

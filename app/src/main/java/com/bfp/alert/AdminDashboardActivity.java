@@ -77,6 +77,11 @@ public class AdminDashboardActivity extends AppCompatActivity
     //  onCreate
     // ════════════════════════════════════════════════════════════
     @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(LocaleHelper.wrapContext(newBase));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_dashboard);

@@ -53,7 +53,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="SOS Dispatched to BFP"
+                android:text="@string/role_title"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold"/>
@@ -61,7 +61,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="GPS sent. Are you involved in this emergency?"
+                android:text="@string/role_subtitle"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:layout_marginTop="2dp"/>
@@ -124,7 +124,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="I AM the Victim"
+                    android:text="@string/role_victim_title"
                     android:textColor="@color/primary"
                     android:textSize="15sp"
                     android:textStyle="bold"/>
@@ -133,7 +133,7 @@
                     android:id="@+id/tvVictimSubtext"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="I am injured or in immediate danger. Auto-fills my saved profile to responders."
+                    android:text="@string/role_victim_desc"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp"
                     android:layout_marginTop="3dp"
@@ -199,7 +199,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="I am a Bystander"
+                    android:text="@string/role_bystander_title"
                     android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold"/>
@@ -207,7 +207,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Reporting on behalf of others. Fill in details manually; choose whether to share your info."
+                    android:text="@string/role_bystander_desc"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp"
                     android:layout_marginTop="3dp"
@@ -232,7 +232,7 @@
         android:id="@+id/btnSkipRole"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:text="Skip Report for Now"
+        android:text="@string/btn_skip_report"
         android:textAllCaps="false"
         android:textStyle="bold"
         android:insetTop="0dp"

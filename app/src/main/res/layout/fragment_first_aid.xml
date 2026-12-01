@@ -22,7 +22,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="First Aid Guide"
+            android:text="@string/first_aid_guide_title"
             android:textColor="@color/white"
             android:textSize="22sp"
             android:textStyle="bold"/>
@@ -30,7 +30,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Quick reference for emergencies"
+            android:text="@string/first_aid_subtitle"
             android:textColor="#FFD7D7"
             android:textSize="12sp"
             android:layout_marginTop="2dp"/>
@@ -51,7 +51,7 @@
             android:id="@+id/etSearch"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:hint="Search guides..."
+            android:hint="@string/hint_search_guides"
             android:textColorHint="@color/text_hint"
             android:textColor="@color/text_primary"
             android:textSize="14sp"

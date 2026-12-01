@@ -116,7 +116,7 @@ public class SosFragment extends Fragment {
     private View         btnOpenReport;
     private SwitchMaterial switchHandsFree;
     private VoiceAssistantDialog voiceAssistantDialog;
-    private AlertDialog handsFreePromptDialog;
+    private android.app.Dialog handsFreePromptDialog;
     private boolean suppressHandsFreeListener;
 
     // BLE
@@ -269,7 +269,27 @@ public class SosFragment extends Fragment {
             }
         });
 
-        btnOpenReport = view.findViewById(R.id.btnOpenReport);
+        View btnOpenReport = view.findViewById(R.id.btnOpenReport);
+        View menuItemLanguage = view.findViewById(R.id.menuItemLanguage);
+        TextView tvQuickLanguageValue = view.findViewById(R.id.tvQuickLanguageValue);
+        TextView tvQuickLanguageBadge = view.findViewById(R.id.tvQuickLanguageBadge);
+        if (menuItemLanguage != null) {
+            boolean isTagalog = LocaleHelper.isTagalog(requireContext());
+            if (tvQuickLanguageValue != null) {
+                tvQuickLanguageValue.setText(isTagalog ? R.string.sos_lang_tagalog : R.string.sos_lang_english);
+            }
+            if (tvQuickLanguageBadge != null) {
+                tvQuickLanguageBadge.setText(isTagalog ? "TL" : "EN");
+            }
+            menuItemLanguage.setOnClickListener(v -> {
+                closeMenuPopup();
+                String nextLang = LocaleHelper.isTagalog(requireContext())
+                        ? LocaleHelper.LANG_EN
+                        : LocaleHelper.LANG_TL;
+                LocaleHelper.setLanguage(requireActivity(), nextLang);
+            });
+        }
+        this.btnOpenReport = btnOpenReport;
         if (btnOpenReport != null) {
             btnOpenReport.setOnClickListener(v -> {
                 String alertId = sAlertId != null ? sAlertId : getSavedAlertId();
@@ -576,7 +596,7 @@ public class SosFragment extends Fragment {
         btnSOS.setEnabled(false);
         btnSOS.animate().scaleX(1.0f).scaleY(1.0f).translationY(0f).setDuration(100).start();
         btnSOS.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
-        btnSOS.setText(formatSOSButtonText("SOS", "LOCATING..."));
+        btnSOS.setText(formatSOSButtonText("SOS", getString(R.string.sos_locating)));
 
         ensureLocationSettingsAndSend(role, incidentNotes);
     }
@@ -685,11 +705,19 @@ public class SosFragment extends Fragment {
             resetSOSButtonToIdle();
             String msg = BicolRegionGeofence.OUTSIDE_REGION_NOTICE
                     + String.format(java.util.Locale.US, "\n\nDetected coordinates: %.5f, %.5f", lat, lng);
-            new AlertDialog.Builder(requireContext())
-                    .setTitle(BicolRegionGeofence.OUTSIDE_REGION_TITLE)
-                    .setMessage(msg)
-                    .setPositiveButton("OK", null)
-                    .show();
+            RespondoNoticeDialog.create(
+                    requireContext(),
+                    RespondoNoticeDialog.Style.WARNING,
+                    getString(R.string.notice_badge_warning),
+                    BicolRegionGeofence.OUTSIDE_REGION_TITLE,
+                    msg,
+                    getString(R.string.btn_ok),
+                    null,
+                    null,
+                    null,
+                    true,
+                    null
+            ).show();
             return;
         }
         sLastSosDispatchTime = System.currentTimeMillis();
@@ -756,30 +784,50 @@ public class SosFragment extends Fragment {
 
     private void showEnableLocationDialog() {
         if (!isAdded() || getContext() == null) return;
-        new AlertDialog.Builder(requireContext())
-                .setTitle("Location Required")
-                .setMessage("Your device location is turned off. Please turn on Location Services so BFP responders can locate you, then try again.")
-                .setPositiveButton("Open Location Settings", (d, w) -> {
+        android.app.Dialog[] holder = new android.app.Dialog[1];
+        holder[0] = RespondoNoticeDialog.create(
+                requireContext(),
+                RespondoNoticeDialog.Style.LOCATION,
+                getString(R.string.notice_badge_location),
+                getString(R.string.sos_location_required_title),
+                getString(R.string.sos_loc_required_msg_detail),
+                getString(R.string.sos_open_location_settings),
+                v -> {
+                    if (holder[0] != null) holder[0].dismiss();
                     try {
                         startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
                     } catch (Exception ignored) {}
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
+                },
+                getString(R.string.btn_cancel),
+                null,
+                true,
+                null
+        );
+        holder[0].show();
     }
 
     private void showLocationUnavailableDialog() {
         if (!isAdded() || getContext() == null) return;
-        new AlertDialog.Builder(requireContext())
-                .setTitle("Unable to Detect Location")
-                .setMessage("Could not detect your GPS coordinates. Please make sure Location is turned ON (try moving near a window or outdoors) and tap SOS again.")
-                .setPositiveButton("Location Settings", (d, w) -> {
+        android.app.Dialog[] holder = new android.app.Dialog[1];
+        holder[0] = RespondoNoticeDialog.create(
+                requireContext(),
+                RespondoNoticeDialog.Style.LOCATION,
+                getString(R.string.notice_badge_location),
+                getString(R.string.sos_loc_unavailable_title),
+                getString(R.string.sos_loc_unavailable_msg),
+                getString(R.string.sos_loc_settings_short),
+                v -> {
+                    if (holder[0] != null) holder[0].dismiss();
                     try {
                         startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
                     } catch (Exception ignored) {}
-                })
-                .setNegativeButton("OK", null)
-                .show();
+                },
+                getString(R.string.btn_ok),
+                null,
+                true,
+                null
+        );
+        holder[0].show();
     }
 
     private String detectIncidentType(String notes) {
@@ -1201,21 +1249,29 @@ public class SosFragment extends Fragment {
             return true;
         }
 
-        handsFreePromptDialog = new AlertDialog.Builder(requireContext())
-                .setTitle("Hands-Free Voice Mode")
-                .setMessage("Would you like to turn on hands-free mode? It keeps the voice assistant listening so you can trigger SOS by voice.")
-                .setCancelable(false)
-                .setPositiveButton("Yes, Turn On", (dialog, which) -> {
+        handsFreePromptDialog = RespondoNoticeDialog.create(
+                requireContext(),
+                RespondoNoticeDialog.Style.VOICE,
+                getString(R.string.notice_badge_voice),
+                getString(R.string.hands_free_prompt_title),
+                getString(R.string.hands_free_prompt_msg),
+                getString(R.string.hands_free_yes),
+                v -> {
                     prefs.edit().putBoolean(KEY_HANDS_FREE_PROMPTED, true).apply();
+                    if (handsFreePromptDialog != null) handsFreePromptDialog.dismiss();
                     setHandsFreeSwitchChecked(true);
                     enableHandsFreeMode();
-                })
-                .setNegativeButton("No, Keep Off", (dialog, which) -> {
+                },
+                getString(R.string.hands_free_no),
+                v -> {
                     prefs.edit().putBoolean(KEY_HANDS_FREE_PROMPTED, true).apply();
+                    if (handsFreePromptDialog != null) handsFreePromptDialog.dismiss();
                     setHandsFreeEnabled(false);
                     setHandsFreeSwitchChecked(false);
-                })
-                .create();
+                },
+                false,
+                null
+        );
         handsFreePromptDialog.show();
         return true;
     }
@@ -1400,7 +1456,7 @@ public class SosFragment extends Fragment {
         btnSOS.setEnabled(false);
         btnSOS.animate().scaleX(1.0f).scaleY(1.0f).translationY(0f).setDuration(100).start();
         btnSOS.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
-        btnSOS.setText(formatSOSButtonText("SOS", "SENT"));
+        btnSOS.setText(formatSOSButtonText("SOS", getString(R.string.sos_sent_short)));
         btnSOS.setBackgroundTintList(
                 android.content.res.ColorStateList
                         .valueOf(0xFF883333));
@@ -1420,7 +1476,7 @@ public class SosFragment extends Fragment {
 
         // Keep "Alert sent. Responders have been notified."
         if (tvStatus != null) {
-            tvStatus.setText("Alert sent. Responders have been notified.");
+            tvStatus.setText(getString(R.string.sos_alert_sent_msg));
         }
 
         // Keep accident report with smooth entrance animation
@@ -1481,7 +1537,7 @@ public class SosFragment extends Fragment {
         btnSOS.setEnabled(false);
         btnSOS.animate().scaleX(1.0f).scaleY(1.0f).translationY(0f).setDuration(100).start();
         btnSOS.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
-        btnSOS.setText(formatSOSButtonText("SOS", "EN ROUTE"));
+        btnSOS.setText(formatSOSButtonText("SOS", getString(R.string.sos_en_route)));
         btnSOS.setBackgroundTintList(
                 android.content.res.ColorStateList
                         .valueOf(0xFFEA580C));

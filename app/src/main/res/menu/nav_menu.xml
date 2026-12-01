@@ -4,17 +4,17 @@
     <item
         android:id="@+id/sos"
         android:icon="@drawable/ic_sos"
-        android:title="SOS"/>
+        android:title="@string/nav_sos"/>
 
     <item
         android:id="@+id/firstAid"
         android:icon="@drawable/ic_firstaid"
-        android:title="First Aid"/>
+        android:title="@string/nav_first_aid"/>
 
     <item
         android:id="@+id/profile"
         android:icon="@drawable/ic_profile"
-        android:title="Profile"/>
+        android:title="@string/nav_profile"/>
 
 
 

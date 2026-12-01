@@ -27,7 +27,7 @@
             android:id="@+id/tvPatientNumber"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Patient 1"
+            android:text="@string/patient_1_label"
             android:textColor="@color/primary"
             android:textSize="12sp"
             android:textStyle="bold"
@@ -48,7 +48,7 @@
             android:id="@+id/btnRemovePatient"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Remove"
+            android:text="@string/btn_remove"
             android:textColor="#EF4444"
             android:textSize="12sp"
             android:textStyle="bold"
@@ -71,7 +71,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Name"
+        android:text="@string/label_name"
         android:textColor="@color/text_primary"
         android:textSize="12sp"
         android:textStyle="bold"
@@ -81,7 +81,7 @@
         android:id="@+id/etPatientName"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:hint="Full name"
+        android:hint="@string/hint_name_full"
         android:textColorHint="@color/text_hint"
         android:textColor="@color/text_primary"
         android:textSize="14sp"
@@ -108,7 +108,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Age"
+                android:text="@string/label_age"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -118,7 +118,7 @@
                 android:id="@+id/etPatientAge"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:hint="Age"
+                android:hint="@string/label_age"
                 android:textColorHint="@color/text_hint"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
@@ -138,7 +138,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Birthdate"
+                android:text="@string/label_birthdate"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -148,7 +148,7 @@
                 android:id="@+id/etPatientBirthdate"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:hint="YYYY-MM-DD"
+                android:hint="@string/hint_birthdate"
                 android:textColorHint="@color/text_hint"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
@@ -165,7 +165,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Address"
+        android:text="@string/label_address"
         android:textColor="@color/text_primary"
         android:textSize="12sp"
         android:textStyle="bold"
@@ -175,7 +175,7 @@
         android:id="@+id/etPatientAddress"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:hint="Home address"
+        android:hint="@string/hint_home_address"
         android:textColorHint="@color/text_hint"
         android:textColor="@color/text_primary"
         android:textSize="14sp"
@@ -189,7 +189,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Allergies"
+        android:text="@string/label_allergies_short"
         android:textColor="@color/text_primary"
         android:textSize="12sp"
         android:textStyle="bold"
@@ -199,7 +199,7 @@
         android:id="@+id/etPatientAllergies"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:hint="e.g. Penicillin, Aspirin"
+        android:hint="@string/hint_allergies_short"
         android:textColorHint="@color/text_hint"
         android:textColor="@color/text_primary"
         android:textSize="14sp"
@@ -213,7 +213,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Emergency Contact"
+        android:text="@string/label_emergency_contact_short"
         android:textColor="@color/text_primary"
         android:textSize="12sp"
         android:textStyle="bold"
@@ -223,7 +223,7 @@
         android:id="@+id/etEmergencyContact"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:hint="Name and phone number"
+        android:hint="@string/hint_name_phone"
         android:textColorHint="@color/text_hint"
         android:textColor="@color/text_primary"
         android:textSize="14sp"
@@ -244,7 +244,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Level of Consciousness"
+        android:text="@string/label_consciousness"
         android:textColor="@color/text_primary"
         android:textSize="12sp"
         android:textStyle="bold"
@@ -264,25 +264,25 @@
             style="@style/Widget.BFP.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Alert"/>
+            android:text="@string/chip_loc_alert"/>
 
         <com.google.android.material.chip.Chip
             style="@style/Widget.BFP.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Verbal"/>
+            android:text="@string/chip_loc_verbal"/>
 
         <com.google.android.material.chip.Chip
             style="@style/Widget.BFP.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Pain"/>
+            android:text="@string/chip_loc_pain"/>
 
         <com.google.android.material.chip.Chip
             style="@style/Widget.BFP.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Unresponsive"/>
+            android:text="@string/chip_loc_unresponsive"/>
 
     </com.google.android.material.chip.ChipGroup>
 
@@ -290,7 +290,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Condition"
+        android:text="@string/label_condition"
         android:textColor="@color/text_primary"
         android:textSize="12sp"
         android:textStyle="bold"
@@ -301,7 +301,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="84dp"
-        android:hint="Describe current condition..."
+        android:hint="@string/hint_condition"
         android:textColorHint="@color/text_hint"
         android:textColor="@color/text_primary"
         android:textSize="14sp"
@@ -337,7 +337,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Seizure"
+            android:text="@string/chip_seizure"
             android:textColor="@color/text_primary"
             android:textSize="13sp"
             android:textStyle="bold"/>

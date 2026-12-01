@@ -43,7 +43,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Alert Details"
+                android:text="@string/alert_details_title"
                 android:textColor="@color/white"
                 android:textSize="22sp"
                 android:textStyle="bold"
@@ -53,7 +53,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Emergency dispatch &amp; report"
+                android:text="@string/alert_details_subtitle"
                 android:textColor="#FFD7D7"
                 android:textSize="12sp"
                 android:layout_marginTop="2dp"
@@ -179,7 +179,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Navigation"
+                android:text="@string/label_navigation"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold"
@@ -189,7 +189,7 @@
                 android:id="@+id/btnNavigate"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:text="Navigate from My Location"
+                android:text="@string/btn_nav_from_my_loc"
                 android:textAllCaps="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
@@ -210,7 +210,7 @@
                 android:id="@+id/btnDirectionsFromStation"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:text="Navigate from BFP Station"
+                android:text="@string/btn_nav_from_bfp"
                 android:textAllCaps="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
@@ -230,7 +230,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Accident Report"
+                android:text="@string/accident_report_title"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold"
@@ -240,7 +240,7 @@
                 android:id="@+id/tvNoReport"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="No accident report submitted yet."
+                android:text="@string/no_accident_report"
                 android:textColor="@color/text_hint"
                 android:textSize="13sp"
                 android:gravity="center"
@@ -277,7 +277,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Accident Type"
+                            android:text="@string/label_accident_type"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp"/>
 
@@ -301,7 +301,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Count of Victims"
+                            android:text="@string/label_count_of_victims"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp"/>
 
@@ -325,7 +325,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Nature of Injury"
+                            android:text="@string/label_nature_of_injury"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp"/>
 
@@ -347,7 +347,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Mode of Injury"
+                            android:text="@string/label_mode_of_injury"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp"/>
 
@@ -382,7 +382,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:visibility="gone"
-                android:text="Deploy Responders"
+                android:text="@string/btn_deploy_responders"
                 android:textAllCaps="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
@@ -404,7 +404,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:visibility="gone"
-                android:text="Mark as Resolved"
+                android:text="@string/btn_mark_resolved"
                 android:textAllCaps="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
@@ -426,7 +426,7 @@
                 android:id="@+id/btnDetailBack"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:text="Back"
+                android:text="@string/btn_back"
                 android:textAllCaps="false"
                 android:textStyle="bold"
                 android:insetTop="0dp"

@@ -29,7 +29,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="First Aid Guide"
+            android:text="@string/first_aid_guide_title"
             android:textColor="#ffffff"
             android:textSize="18sp"
             android:textStyle="bold"/>
@@ -40,7 +40,7 @@
         android:id="@+id/etSearch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Search first aid guides..."
+        android:hint="@string/hint_search_first_aid"
         android:textColorHint="#888888"
         android:textColor="#ffffff"
         android:background="#16213e"

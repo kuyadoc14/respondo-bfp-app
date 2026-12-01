@@ -45,7 +45,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="RESPONDO BFP"
+                android:text="@string/brand_respondo_bfp"
                 android:textColor="#FFD7D7"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -80,7 +80,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="First Aid"
+                    android:text="@string/nav_first_aid"
                     android:textColor="@color/white"
                     android:textSize="12sp"
                     android:textStyle="bold"/>
@@ -91,7 +91,7 @@
                 android:id="@+id/btnAdminLogout"
                 android:layout_width="wrap_content"
                 android:layout_height="34dp"
-                android:text="Log Out"
+                android:text="@string/btn_log_out"
                 android:textSize="12sp"
                 android:textColor="@color/white"
                 android:textStyle="bold"
@@ -115,7 +115,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="BFP Dashboard"
+                android:text="@string/admin_dashboard_title"
                 android:textColor="@color/white"
                 android:textSize="24sp"
                 android:textStyle="bold"
@@ -129,6 +129,7 @@
                 android:layout_marginTop="4dp">
 
                 <View
+                    android:id="@+id/viewLiveDot"
                     android:layout_width="7dp"
                     android:layout_height="7dp"
                     android:layout_marginEnd="6dp"
@@ -138,7 +139,7 @@
                     android:id="@+id/tvAlertCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="No active alerts"
+                    android:text="@string/no_active_alerts"
                     android:textColor="#FFE4E4"
                     android:textSize="12.5sp"
                     android:textStyle="bold"
@@ -175,7 +176,7 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:text="List"
+                android:text="@string/tab_list"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:gravity="center"
@@ -190,7 +191,7 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:text="Live Map"
+                android:text="@string/tab_live_map"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:gravity="center"
