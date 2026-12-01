@@ -323,9 +323,41 @@ public class AlertDetailFragment extends Fragment {
         LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         tvVal.setLayoutParams(vlp);
 
+        if ("Emergency Contact".equals(label) || "Phone".equals(label)) {
+            String dialable = extractDialablePhone(value);
+            if (dialable.length() >= 7) {
+                tvVal.setText("📞 " + value);
+                tvVal.setTextColor(0xFF2563EB);
+                tvVal.setPaintFlags(tvVal.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
+                row.setClickable(true);
+                row.setFocusable(true);
+                row.setOnClickListener(v -> dialPhoneNumber(dialable));
+            }
+        }
+
         row.addView(tvLabel);
         row.addView(tvVal);
         parent.addView(row);
+    }
+
+    private String extractDialablePhone(String raw) {
+        if (raw == null) return "";
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("(\\+?\\d[\\d\\s\\-]{5,}\\d)")
+                .matcher(raw);
+        if (m.find()) {
+            return m.group(1).replaceAll("[\\s\\-]", "");
+        }
+        return raw.replaceAll("[^0-9+]", "");
+    }
+
+    private void dialPhoneNumber(String phone) {
+        try {
+            Intent dialIntent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + phone));
+            startActivity(dialIntent);
+        } catch (Exception e) {
+            Toast.makeText(requireContext(), "Unable to open dialer.", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void setField(int viewId, String value) {

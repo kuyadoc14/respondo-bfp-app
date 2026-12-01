@@ -15,7 +15,21 @@ public final class BicolRegionGeofence {
             "SOS not sent: This system is limited to the Municipality of Daet, Camarines Norte only. "
                     + "Your current location is outside the Daet coverage area.";
 
+    public static final String MOCK_LOCATION_TITLE = "Fake GPS / Mock Location Detected";
+    public static final String MOCK_LOCATION_NOTICE =
+            "SOS not sent: Mock location (Fake GPS) is currently active. "
+                    + "Please disable Fake GPS or Mock Location in your device settings and try again.";
+
     private BicolRegionGeofence() {}
+
+    @SuppressWarnings("deprecation")
+    public static boolean isMockLocation(android.location.Location loc) {
+        if (loc == null) return false;
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            return loc.isMock();
+        }
+        return loc.isFromMockProvider();
+    }
 
     public static boolean isInsideBicolRegion(double lat, double lng) {
         if (Double.isNaN(lat) || Double.isNaN(lng)) return false;

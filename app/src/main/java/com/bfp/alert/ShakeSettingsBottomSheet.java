@@ -56,6 +56,32 @@ public class ShakeSettingsBottomSheet extends BottomSheetDialogFragment {
         return R.style.Theme_BFPAlert_BottomSheet;
     }
 
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (getDialog() instanceof com.google.android.material.bottomsheet.BottomSheetDialog) {
+            com.google.android.material.bottomsheet.BottomSheetDialog dialog =
+                    (com.google.android.material.bottomsheet.BottomSheetDialog) getDialog();
+            View sheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if (sheet != null) {
+                com.google.android.material.bottomsheet.BottomSheetBehavior<View> behavior =
+                        com.google.android.material.bottomsheet.BottomSheetBehavior.from(sheet);
+                behavior.setState(com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED);
+                behavior.setSkipCollapsed(true);
+            }
+        }
+    }
+
+    private void updateOptionsEnabledState(boolean enabled) {
+        if (containerShakeOptions != null) {
+            containerShakeOptions.setVisibility(View.VISIBLE);
+            containerShakeOptions.setAlpha(enabled ? 1.0f : 0.42f);
+        }
+        if (rbScopeForeground != null) rbScopeForeground.setEnabled(enabled);
+        if (rbScopeBackground != null) rbScopeBackground.setEnabled(enabled);
+        if (sbShakeThreshold != null) sbShakeThreshold.setEnabled(enabled);
+    }
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -89,7 +115,7 @@ public class ShakeSettingsBottomSheet extends BottomSheetDialogFragment {
                 Math.min(ShakeGestureDetector.MAX_THRESHOLD, threshold));
 
         switchShakeEnabled.setChecked(enabled);
-        containerShakeOptions.setVisibility(enabled ? View.VISIBLE : View.GONE);
+        updateOptionsEnabledState(enabled);
 
         if (background) {
             rbScopeBackground.setChecked(true);
@@ -113,7 +139,7 @@ public class ShakeSettingsBottomSheet extends BottomSheetDialogFragment {
         updateThresholdDisplay(threshold);
 
         switchShakeEnabled.setOnCheckedChangeListener((btn, isChecked) -> {
-            containerShakeOptions.setVisibility(isChecked ? View.VISIBLE : View.GONE);
+            updateOptionsEnabledState(isChecked);
         });
 
         sbShakeThreshold.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {

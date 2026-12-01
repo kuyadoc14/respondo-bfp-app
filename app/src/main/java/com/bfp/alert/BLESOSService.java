@@ -524,6 +524,10 @@ public class BLESOSService extends Service implements SensorEventListener {
             locationClient.getLastLocation()
                     .addOnSuccessListener(lastLoc -> {
                         if (lastLoc != null) {
+                            if (BicolRegionGeofence.isMockLocation(lastLoc)) {
+                                notifyMockLocationBlocked();
+                                return;
+                            }
                             uploadAlertToFirestore(lastLoc.getLatitude(), lastLoc.getLongitude(), source, role);
                         } else {
                             // If lastLocation is null (e.g. phone was in deep sleep), request a one-shot current location
@@ -533,6 +537,10 @@ public class BLESOSService extends Service implements SensorEventListener {
                                 locationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, cts.getToken())
                                         .addOnSuccessListener(currLoc -> {
                                             if (currLoc != null) {
+                                                if (BicolRegionGeofence.isMockLocation(currLoc)) {
+                                                    notifyMockLocationBlocked();
+                                                    return;
+                                                }
                                                 uploadAlertToFirestore(currLoc.getLatitude(), currLoc.getLongitude(), source, role);
                                             } else {
                                                 uploadAlertFromFallback(source, role);
@@ -553,6 +561,16 @@ public class BLESOSService extends Service implements SensorEventListener {
         } else {
             uploadAlertFromFallback(source, role);
         }
+    }
+
+    private void notifyMockLocationBlocked() {
+        Log.w(TAG, "SOS blocked: Mock location (Fake GPS) detected.");
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(() ->
+                android.widget.Toast.makeText(
+                        getApplicationContext(),
+                        BicolRegionGeofence.MOCK_LOCATION_NOTICE,
+                        android.widget.Toast.LENGTH_LONG).show());
+        speakText("SOS not sent. Mock location or Fake GPS is active.");
     }
 
     private void uploadAlertFromFallback(String source, String role) {

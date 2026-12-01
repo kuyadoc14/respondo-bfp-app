@@ -62,6 +62,8 @@ public final class RespondoNoticeDialog {
                     ViewGroup.LayoutParams.WRAP_CONTENT);
         }
 
+        View topAccentBar = root.findViewById(R.id.noticeTopAccentBar);
+        FrameLayout iconHalo = root.findViewById(R.id.noticeIconHalo);
         ImageView ivIcon = root.findViewById(R.id.noticeIcon);
         FrameLayout iconBg = root.findViewById(R.id.noticeIconBg);
         TextView tvBadge = root.findViewById(R.id.tvNoticeBadge);
@@ -74,41 +76,59 @@ public final class RespondoNoticeDialog {
         @DrawableRes int iconRes = R.drawable.ic_info_circle;
         int accentColor = 0xFFCE2029;
         int tintBgColor = 0xFFFDE8E9;
+        int haloBgColor = 0x1FCE2029;
 
         switch (style) {
             case SECURITY:
                 iconRes = R.drawable.ic_privacy_shield;
                 accentColor = 0xFFCE2029;
                 tintBgColor = 0xFFFDE8E9;
+                haloBgColor = 0x18CE2029;
                 break;
             case LOCATION:
                 iconRes = R.drawable.ic_location;
                 accentColor = 0xFFEA580C;
                 tintBgColor = 0xFFFFEDD5;
+                haloBgColor = 0x18EA580C;
                 break;
             case WARNING:
                 iconRes = R.drawable.ic_report_alert;
                 accentColor = 0xFFD97706;
                 tintBgColor = 0xFFFEF3C7;
+                haloBgColor = 0x18D97706;
                 break;
             case VOICE:
                 iconRes = R.drawable.ic_pixel_robot;
                 accentColor = 0xFF10B981;
                 tintBgColor = 0xFFD1FAE5;
+                haloBgColor = 0x1810B981;
                 break;
             case INFO:
                 iconRes = R.drawable.ic_info_circle;
                 accentColor = 0xFF2563EB;
                 tintBgColor = 0xFFDBEAFE;
+                haloBgColor = 0x182563EB;
                 break;
         }
 
+        if (topAccentBar != null) {
+            topAccentBar.setBackgroundColor(accentColor);
+        }
+        if (iconHalo != null) {
+            iconHalo.setBackgroundTintList(ColorStateList.valueOf(haloBgColor));
+        }
         ivIcon.setImageResource(iconRes);
         ivIcon.setImageTintList(ColorStateList.valueOf(accentColor));
         iconBg.setBackgroundTintList(ColorStateList.valueOf(tintBgColor));
         tvBadge.setText(badge);
         tvBadge.setTextColor(accentColor);
         tvBadge.setBackgroundTintList(ColorStateList.valueOf(tintBgColor));
+        btnPrimary.setBackgroundTintList(ColorStateList.valueOf(accentColor));
+
+        root.setAlpha(0f);
+        root.setScaleX(0.94f);
+        root.setScaleY(0.94f);
+        root.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(180).start();
 
         tvTitle.setText(title);
         tvMessage.setText(message);

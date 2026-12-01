@@ -53,6 +53,8 @@ public class ProfileFragment extends Fragment {
     private EditText etProfileEmergencyName;
     private EditText etProfileEmergencyPhone;
     private MaterialButton btnSaveProfile;
+    private View cardMedicalProfileSection;
+    private boolean isAdminAccount = false;
 
     private LinearLayout cardPrivacyPrompt;
     private LinearLayout cardPrivacyAccepted;
@@ -122,6 +124,7 @@ public class ProfileFragment extends Fragment {
         etProfileEmergencyName = view.findViewById(R.id.etProfileEmergencyName);
         etProfileEmergencyPhone = view.findViewById(R.id.etProfileEmergencyPhone);
         btnSaveProfile = view.findViewById(R.id.btnSaveProfile);
+        cardMedicalProfileSection = view.findViewById(R.id.cardMedicalProfileSection);
 
         // Apply input formatters
         DateInputUtils.setupBirthdateInput(etProfileBirthdate);
@@ -163,10 +166,7 @@ public class ProfileFragment extends Fragment {
             btnViewPrivacyPolicy.setOnClickListener(v -> showPrivacyConsentDialog());
         }
 
-        // Load existing profile (local first, then cloud)
-        loadProfileData();
-
-        // Update Account UI
+        // Update Account UI (handles hiding/showing Medical Details based on auth & role)
         updateAccountUI();
 
         // Account Auth button listener
@@ -221,10 +221,38 @@ public class ProfileFragment extends Fragment {
             tvAccountStatusTitle.setText(getString(R.string.account_signed_in_prefix, email));
             tvAccountStatusSubtitle.setText(R.string.account_synced_desc);
             btnUserAuthAction.setText(R.string.btn_sign_out);
+
+            final String checkedUid = user.getUid();
+            AdminAccess.check(user, (isAdmin, error) -> {
+                if (!isAdded() || !isCurrentProfileAccount(checkedUid)) return;
+                isAdminAccount = error == null && isAdmin;
+                applyMedicalSectionVisibility(true);
+                if (!isAdminAccount) {
+                    loadProfileData();
+                }
+            });
         } else {
+            isAdminAccount = false;
+            applyMedicalSectionVisibility(false);
+            clearProfileFields();
+            applyPrivacyConsentState(null);
             tvAccountStatusTitle.setText(R.string.account_not_signed_in);
-            tvAccountStatusSubtitle.setText(R.string.account_local_desc);
+            tvAccountStatusSubtitle.setText("Sign in or register to set up and sync your Emergency Medical Details.");
             btnUserAuthAction.setText(R.string.btn_sign_in_register);
+        }
+    }
+
+    private void applyMedicalSectionVisibility(boolean isSignedIn) {
+        boolean showMedical = isSignedIn && !isAdminAccount;
+        if (cardMedicalProfileSection != null) {
+            cardMedicalProfileSection.setVisibility(showMedical ? View.VISIBLE : View.GONE);
+        }
+        if (isSignedIn && isAdminAccount) {
+            clearProfileFields();
+            applyPrivacyConsentState(null);
+            if (tvAccountStatusSubtitle != null) {
+                tvAccountStatusSubtitle.setText("Signed in as BFP Admin • Emergency medical details are restricted for admin accounts.");
+            }
         }
     }
 
@@ -314,6 +342,20 @@ public class ProfileFragment extends Fragment {
     private void saveProfileData() {
         Context context = getContext();
         if (context == null) return;
+
+        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+            Toast.makeText(requireContext(),
+                    "Please sign in first to save your emergency medical details.",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        if (isAdminAccount) {
+            Toast.makeText(requireContext(),
+                    "Emergency medical details are restricted for BFP admin accounts.",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
 
         if (!UserProfileManager.isPrivacyConsentAccepted(context)) {
             Toast.makeText(requireContext(),
@@ -506,7 +548,6 @@ public class ProfileFragment extends Fragment {
                             if (task.isSuccessful()) {
                                 Toast.makeText(requireContext(), "Account created successfully!", Toast.LENGTH_SHORT).show();
                                 updateAccountUI();
-                                saveProfileData(); // Sync current profile to cloud
                                 dialog.dismiss();
                             } else {
                                 String msg = task.getException() != null ? task.getException().getMessage() : "Registration failed.";

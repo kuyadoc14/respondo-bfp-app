@@ -655,12 +655,20 @@ public class SosFragment extends Fragment {
                 .addOnSuccessListener(currLoc -> {
                     if (!isAdded() || getContext() == null) return;
                     if (isValidLocation(currLoc)) {
+                        if (BicolRegionGeofence.isMockLocation(currLoc)) {
+                            showMockLocationBlockedDialog();
+                            return;
+                        }
                         dispatchAlertWithLocation(currLoc.getLatitude(), currLoc.getLongitude(), role, incidentNotes);
                     } else {
                         locationClient.getLastLocation()
                                 .addOnSuccessListener(lastLoc -> {
                                     if (!isAdded() || getContext() == null) return;
                                     if (isValidLocation(lastLoc)) {
+                                        if (BicolRegionGeofence.isMockLocation(lastLoc)) {
+                                            showMockLocationBlockedDialog();
+                                            return;
+                                        }
                                         dispatchAlertWithLocation(lastLoc.getLatitude(), lastLoc.getLongitude(), role, incidentNotes);
                                     } else {
                                         resetSOSButtonToIdle();
@@ -692,6 +700,17 @@ public class SosFragment extends Fragment {
                                 showLocationUnavailableDialog();
                             });
                 });
+    }
+
+    private void showMockLocationBlockedDialog() {
+        sLastSosDispatchTime = 0;
+        resetSOSButtonToIdle();
+        if (!isAdded() || getContext() == null) return;
+        new AlertDialog.Builder(requireContext())
+                .setTitle(BicolRegionGeofence.MOCK_LOCATION_TITLE)
+                .setMessage(BicolRegionGeofence.MOCK_LOCATION_NOTICE)
+                .setPositiveButton("OK", null)
+                .show();
     }
 
     private boolean isValidLocation(Location loc) {

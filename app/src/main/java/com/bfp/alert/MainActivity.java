@@ -92,11 +92,6 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             btnContinueAnyway.setOnClickListener(v -> proceedToApp(false));
         }
 
-        if (isDeveloperOptionsEnabled()) {
-            showDeveloperOptionsBlockingDialog();
-            return;
-        }
-
         List<String> missing = getMissingPermissions();
         if (missing.isEmpty()) {
             proceedToApp(true);
@@ -277,20 +272,9 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     @Override
     protected void onResume() {
         super.onResume();
-        if (isDeveloperOptionsEnabled()) {
-            showDeveloperOptionsBlockingDialog();
-            return;
-        }
         if (devOptionsDialog != null && devOptionsDialog.isShowing()) {
             devOptionsDialog.dismiss();
             devOptionsDialog = null;
-            List<String> missing = getMissingPermissions();
-            if (missing.isEmpty()) {
-                proceedToApp(true);
-            } else {
-                holdOnStandbyForPermissions(missing);
-            }
-            return;
         }
         if (!isPermissionsFlowActive) {
             BLESOSService.start(this);

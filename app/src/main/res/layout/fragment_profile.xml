@@ -196,6 +196,7 @@
 
                 <!-- Medical Profile Section -->
                 <LinearLayout
+                    android:id="@+id/cardMedicalProfileSection"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
