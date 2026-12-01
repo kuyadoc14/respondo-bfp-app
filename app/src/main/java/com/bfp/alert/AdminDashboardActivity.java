@@ -433,38 +433,8 @@ public class AdminDashboardActivity extends AppCompatActivity
                 (dialog, which) ->
                         loadStationAndDrawRoute(alertLat, alertLng));
 
-        // ── Negative: Resolve or delete ──────────────────────────
-        if (isActive) {
-            builder.setNegativeButton(
-                    "✓ Resolve",
-                    (dialog, which) ->
-                            db.collection("sos_alerts")
-                                    .document(alertId)
-                                    .update("status", "resolved")
-                                    .addOnSuccessListener(u ->
-                                            Toast.makeText(this,
-                                                    "Alert resolved.",
-                                                    Toast.LENGTH_SHORT).show())
-                                    .addOnFailureListener(e ->
-                                            Toast.makeText(this,
-                                                    "Failed: " + e.getMessage(),
-                                                    Toast.LENGTH_SHORT).show()));
-        } else {
-            builder.setNegativeButton(
-                    "✕ Delete",
-                    (dialog, which) ->
-                            db.collection("sos_alerts")
-                                    .document(alertId)
-                                    .delete()
-                                    .addOnSuccessListener(u ->
-                                            Toast.makeText(this,
-                                                    "Alert deleted.",
-                                                    Toast.LENGTH_SHORT).show())
-                                    .addOnFailureListener(e ->
-                                            Toast.makeText(this,
-                                                    "Failed: " + e.getMessage(),
-                                                    Toast.LENGTH_SHORT).show()));
-        }
+        // ── Negative: Close dialog (resolve/delete managed via Web Admin only) ──
+        builder.setNegativeButton("Close", null);
 
         builder.show();
     }

@@ -165,24 +165,15 @@ public class AlertDetailFragment extends Fragment {
             btnStation.setOnClickListener(v -> loadStationAndNavigate(finalLat, finalLng));
         }
 
+        // Deploy & Resolve actions are restricted to Web Admin only
         View btnDeploy = requireView().findViewById(R.id.btnDeploy);
         if (btnDeploy != null) {
-            if (isActive) {
-                btnDeploy.setVisibility(View.VISIBLE);
-                btnDeploy.setOnClickListener(v -> deployAlert());
-            } else {
-                btnDeploy.setVisibility(View.GONE);
-            }
+            btnDeploy.setVisibility(View.GONE);
         }
 
         View btnResolve = requireView().findViewById(R.id.btnResolve);
         if (btnResolve != null) {
-            if (isActive || isDeployed) {
-                btnResolve.setVisibility(View.VISIBLE);
-                btnResolve.setOnClickListener(v -> resolveAlert());
-            } else {
-                btnResolve.setVisibility(View.GONE);
-            }
+            btnResolve.setVisibility(View.GONE);
         }
 
         bindReportSection(doc);
@@ -382,31 +373,6 @@ public class AlertDetailFragment extends Fragment {
                     } else {
                         startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(uri)));
                     }
-                })
-                .addOnFailureListener(e ->
-                        Toast.makeText(requireContext(), "Failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
-    }
-
-    private void deployAlert() {
-        db.collection("sos_alerts")
-                .document(alertId)
-                .update("status", "deployed",
-                        "deployedAt", FieldValue.serverTimestamp())
-                .addOnSuccessListener(u -> {
-                    Toast.makeText(requireContext(), "Responders Deployed! User has been notified.", Toast.LENGTH_SHORT).show();
-                    loadAlertData();
-                })
-                .addOnFailureListener(e ->
-                        Toast.makeText(requireContext(), "Deploy failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
-    }
-
-    private void resolveAlert() {
-        db.collection("sos_alerts")
-                .document(alertId)
-                .update("status", "resolved")
-                .addOnSuccessListener(u -> {
-                    Toast.makeText(requireContext(), "Alert resolved.", Toast.LENGTH_SHORT).show();
-                    requireActivity().getSupportFragmentManager().popBackStack();
                 })
                 .addOnFailureListener(e ->
                         Toast.makeText(requireContext(), "Failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());

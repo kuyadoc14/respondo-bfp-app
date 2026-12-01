@@ -149,18 +149,14 @@ public class AlertDetailActivity extends AppCompatActivity {
                 loadStationAndNavigate(finalLat, finalLng));
         }
 
-        // ── Resolve button ────────────────────────
-        View btnResolve =
-            findViewById(R.id.btnResolve);
+        // ── Deploy & Resolve buttons are managed on Web Admin only ──
+        View btnDeploy = findViewById(R.id.btnDeploy);
+        if (btnDeploy != null) {
+            btnDeploy.setVisibility(View.GONE);
+        }
+        View btnResolve = findViewById(R.id.btnResolve);
         if (btnResolve != null) {
-            if (isActive) {
-                btnResolve.setVisibility(
-                    View.VISIBLE);
-                btnResolve.setOnClickListener(
-                    v -> resolveAlert());
-            } else {
-                btnResolve.setVisibility(View.GONE);
-            }
+            btnResolve.setVisibility(View.GONE);
         }
 
         // ── Accident Report section ───────────────
@@ -463,39 +459,6 @@ public class AlertDetailActivity extends AppCompatActivity {
                 "Failed: " + e.getMessage(),
                 Toast.LENGTH_SHORT).show());
 }
-
-    private void deployAlert() {
-        db.collection("sos_alerts")
-            .document(alertId)
-            .update("status", "deployed",
-                    "deployedAt", FieldValue.serverTimestamp())
-            .addOnSuccessListener(u -> {
-                Toast.makeText(this,
-                    "Responders Deployed! User has been notified.",
-                    Toast.LENGTH_SHORT).show();
-                loadAlertData();
-            })
-            .addOnFailureListener(e ->
-                Toast.makeText(this,
-                    "Deploy failed: " + e.getMessage(),
-                    Toast.LENGTH_SHORT).show());
-    }
-
-    private void resolveAlert() {
-        db.collection("sos_alerts")
-            .document(alertId)
-            .update("status", "resolved")
-            .addOnSuccessListener(u -> {
-                Toast.makeText(this,
-                    "Alert resolved.",
-                    Toast.LENGTH_SHORT).show();
-                finish();
-            })
-            .addOnFailureListener(e ->
-                Toast.makeText(this,
-                    "Failed: " + e.getMessage(),
-                    Toast.LENGTH_SHORT).show());
-    }
 
     private int dp(int val) {
         return (int)(val *

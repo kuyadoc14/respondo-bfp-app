@@ -1,4 +1,4 @@
-const CACHE_NAME = "bfp-alert-v1";
+const CACHE_NAME = "bfp-alert-v2";
 
 const urlsToCache = [
   "/",
@@ -28,10 +28,29 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.url.includes("firebase") ||
+  if (event.request.method !== "GET" ||
+    event.request.url.includes("firebase") ||
     event.request.url.includes("googleapis") ||
     event.request.url.includes("gstatic")) {
-    event.respondWith(fetch(event.request));
+    return;
+  }
+
+  const acceptHeader = event.request.headers.get("accept") || "";
+  const isHtmlRequest = event.request.mode === "navigate" || acceptHeader.includes("text/html");
+
+  // Network-first for HTML pages so PWA always gets live sos.html / index.html and never serves stale cached UI
+  if (isHtmlRequest) {
+    event.respondWith(
+      fetch(event.request)
+        .then(networkRes => {
+          if (networkRes && networkRes.ok) {
+            const copy = networkRes.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          }
+          return networkRes;
+        })
+        .catch(() => caches.match(event.request).then(cached => cached || caches.match("/sos.html")))
+    );
     return;
   }
 

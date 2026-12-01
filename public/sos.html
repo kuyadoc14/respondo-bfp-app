@@ -1648,19 +1648,19 @@
       document.getElementById("locationRequiredModal").classList.remove("active");
     }
 
-    const BICOL_REGION_BOUNDS = {
-      minLat: 11.70,
-      maxLat: 14.50,
-      minLng: 122.30,
-      maxLng: 124.50
+    const DAET_BOUNDS = {
+      minLat: 14.0550,
+      maxLat: 14.1500,
+      minLng: 122.9000,
+      maxLng: 122.9950
     };
 
-    function isInsideBicolRegion(lat, lng) {
+    function isInsideDaet(lat, lng) {
       return typeof lat === "number" && typeof lng === "number"
         && !Number.isNaN(lat) && !Number.isNaN(lng)
         && !(lat === 0 && lng === 0)
-        && lat >= BICOL_REGION_BOUNDS.minLat && lat <= BICOL_REGION_BOUNDS.maxLat
-        && lng >= BICOL_REGION_BOUNDS.minLng && lng <= BICOL_REGION_BOUNDS.maxLng;
+        && lat >= DAET_BOUNDS.minLat && lat <= DAET_BOUNDS.maxLat
+        && lng >= DAET_BOUNDS.minLng && lng <= DAET_BOUNDS.maxLng;
     }
 
     function retryLocationAndSendSOS() {
@@ -1683,9 +1683,29 @@
 
       setSendingState();
 
+      let geoSettled = false;
+      const geoWatchdog = setTimeout(() => {
+        if (geoSettled) return;
+        geoSettled = true;
+        if (isValidCoords(userCoords)) {
+          if (!isInsideDaet(userCoords.lat, userCoords.lng)) {
+            setIdleState();
+            openLocationModal(`SOS not sent: This system is limited to the Municipality of Daet, Camarines Norte only. Your current location (${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)}) is outside the Daet coverage area.`);
+            return;
+          }
+          saveAlertToFirestore();
+        } else {
+          setIdleState();
+          openLocationModal("Location detection timed out. Please make sure Location / GPS is turned ON and tap Retry.");
+        }
+      }, 9500);
+
       // Always verify live location so we never send 0.00 coordinates when GPS is off
       navigator.geolocation.getCurrentPosition(
         pos => {
+          if (geoSettled) return;
+          geoSettled = true;
+          clearTimeout(geoWatchdog);
           const freshCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
           if (!isValidCoords(freshCoords)) {
             userCoords = null;
@@ -1693,16 +1713,19 @@
             openLocationModal("Unable to detect valid GPS coordinates. Please make sure Location / GPS is turned on and try again.");
             return;
           }
-          if (!isInsideBicolRegion(freshCoords.lat, freshCoords.lng)) {
+          if (!isInsideDaet(freshCoords.lat, freshCoords.lng)) {
             userCoords = freshCoords;
             setIdleState();
-            openLocationModal(`SOS not sent: This system is limited to the Bicol Region (Region V) only. Your current location (${freshCoords.lat.toFixed(5)}, ${freshCoords.lng.toFixed(5)}) is outside the Bicol Region coverage area.`);
+            openLocationModal(`SOS not sent: This system is limited to the Municipality of Daet, Camarines Norte only. Your current location (${freshCoords.lat.toFixed(5)}, ${freshCoords.lng.toFixed(5)}) is outside the Daet coverage area.`);
             return;
           }
           userCoords = freshCoords;
           saveAlertToFirestore();
         },
         err => {
+          if (geoSettled) return;
+          geoSettled = true;
+          clearTimeout(geoWatchdog);
           // If we already had a valid cached coordinate from this session and it only timed out, we could check,
           // but if location is turned off (PERMISSION_DENIED or POSITION_UNAVAILABLE), block SOS and prompt user.
           if (err && err.code === 3 && isValidCoords(userCoords)) {
@@ -1731,9 +1754,9 @@
         openLocationModal("Location coordinates are required before sending an SOS alert. Please turn on Location / GPS and try again.");
         return;
       }
-      if (!isInsideBicolRegion(userCoords.lat, userCoords.lng)) {
+      if (!isInsideDaet(userCoords.lat, userCoords.lng)) {
         setIdleState();
-        openLocationModal(`SOS not sent: This system is limited to the Bicol Region (Region V) only. Your current location (${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)}) is outside the Bicol Region coverage area.`);
+        openLocationModal(`SOS not sent: This system is limited to the Municipality of Daet, Camarines Norte only. Your current location (${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)}) is outside the Daet coverage area.`);
         return;
       }
 
@@ -2261,7 +2284,25 @@
       lastX = cur.x; lastY = cur.y; lastZ = cur.z;
     }
 
-    // ── Init on Page Load ──
+    // ── Init on Page Load & Resume Recovery ──
+    function recoverPwaState() {
+      if (!activeAlertId && btnSOS && btnSOS.disabled) {
+        setIdleState();
+      }
+      initLocation();
+      checkExistingAlert();
+    }
+
+    window.addEventListener("pageshow", () => {
+      recoverPwaState();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        recoverPwaState();
+      }
+    });
+
     updateProfileDisplay();
     initLocation();
     checkExistingAlert();
@@ -2271,7 +2312,9 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch(() => {});
+        navigator.serviceWorker.register("/sw.js")
+          .then(reg => { if (reg && reg.update) reg.update().catch(() => {}); })
+          .catch(() => {});
       });
     }
   </script>

@@ -1,20 +1,19 @@
 package com.bfp.alert;
 
 /**
- * Geographic boundary guard for Bicol Region (Region V, Philippines)
- * covering Camarines Norte, Camarines Sur, Albay, Sorsogon, Catanduanes, and Masbate.
+ * Geographic boundary guard for the Municipality of Daet, Camarines Norte, Philippines.
  */
 public final class BicolRegionGeofence {
 
-    public static final double MIN_LAT = 11.70;
-    public static final double MAX_LAT = 14.50;
-    public static final double MIN_LNG = 122.30;
-    public static final double MAX_LNG = 124.50;
+    public static final double MIN_LAT = 14.0550;
+    public static final double MAX_LAT = 14.1500;
+    public static final double MIN_LNG = 122.9000;
+    public static final double MAX_LNG = 122.9950;
 
-    public static final String OUTSIDE_REGION_TITLE = "Outside Bicol Region";
+    public static final String OUTSIDE_REGION_TITLE = "Outside Daet Coverage Area";
     public static final String OUTSIDE_REGION_NOTICE =
-            "SOS not sent: This system is limited to the Bicol Region (Region V) only. "
-                    + "Your current location is outside the Bicol Region coverage area.";
+            "SOS not sent: This system is limited to the Municipality of Daet, Camarines Norte only. "
+                    + "Your current location is outside the Daet coverage area.";
 
     private BicolRegionGeofence() {}
 

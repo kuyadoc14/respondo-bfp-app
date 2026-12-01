@@ -391,11 +391,12 @@
                 android:background="@color/border"
                 android:layout_marginBottom="20dp"/>
 
-            <!-- Resolve button -->
+            <!-- Deploy & Resolve buttons (managed via Web Admin only) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDeploy"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
+                android:visibility="gone"
                 android:text="Deploy Responders"
                 android:textAllCaps="false"
                 android:insetTop="0dp"
@@ -417,6 +418,7 @@
                 android:id="@+id/btnResolve"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
+                android:visibility="gone"
                 android:text="Mark as Resolved"
                 android:textAllCaps="false"
                 android:insetTop="0dp"

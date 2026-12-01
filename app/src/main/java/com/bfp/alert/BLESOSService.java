@@ -573,13 +573,13 @@ public class BLESOSService extends Service implements SensorEventListener {
 
     private void uploadAlertToFirestore(double lat, double lng, String source, String role) {
         if (!BicolRegionGeofence.isInsideBicolRegion(lat, lng)) {
-            Log.w(TAG, "SOS blocked: Location outside Bicol Region (" + lat + ", " + lng + ")");
+            Log.w(TAG, "SOS blocked: Location outside Daet, Camarines Norte (" + lat + ", " + lng + ")");
             new android.os.Handler(android.os.Looper.getMainLooper()).post(() ->
                     android.widget.Toast.makeText(
                             getApplicationContext(),
                             BicolRegionGeofence.OUTSIDE_REGION_NOTICE,
                             android.widget.Toast.LENGTH_LONG).show());
-            speakText("SOS not sent. Your location is outside the Bicol Region coverage area.");
+            speakText("SOS not sent. Your location is outside the Municipality of Daet, Camarines Norte coverage area.");
             return;
         }
         String userId = getOrCreateUserId();
