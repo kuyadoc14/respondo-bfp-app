@@ -39,7 +39,14 @@ public class AdminLoginFragment extends Fragment {
         EditText etPassword = view.findViewById(R.id.etPassword);
         Button btnLogin = view.findViewById(R.id.btnLogin);
         Button btnDismiss = view.findViewById(R.id.btnDismiss);
+        TextView tvForgotPassword = view.findViewById(R.id.tvForgotPassword);
         TextView tvError = view.findViewById(R.id.tvLoginError);
+
+        if (tvForgotPassword != null) {
+            tvForgotPassword.setOnClickListener(v ->
+                    PasswordResetHelper.showResetDialog(
+                            requireContext(), mAuth, etEmail.getText().toString()));
+        }
 
         btnDismiss.setOnClickListener(v -> {
             requireActivity().getSupportFragmentManager().popBackStack();

@@ -81,6 +81,11 @@ public class AdminDashboardActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_dashboard);
 
+        // Apply system bar insets immediately so the header never jumps during async auth checks
+        SystemBarUtils.applyTopInsetPadding(findViewById(R.id.headerLayout));
+        SystemBarUtils.applyBottomInsetPadding(findViewById(R.id.recyclerView));
+        SystemBarUtils.applyBottomInsetPadding(findViewById(R.id.mapContainer));
+
         AdminAccess.check(FirebaseAuth.getInstance().getCurrentUser(), (isAdmin, error) -> {
             if (isFinishing()) return;
             if (error != null || !isAdmin) {
@@ -112,10 +117,6 @@ public class AdminDashboardActivity extends AppCompatActivity
         tvAlertCount = findViewById(R.id.tvAlertCount);
         recyclerView = findViewById(R.id.recyclerView);
         mapContainer = findViewById(R.id.mapContainer);
-
-        SystemBarUtils.applyTopInsetPadding(findViewById(R.id.headerLayout));
-        SystemBarUtils.applyBottomInsetPadding(recyclerView);
-        SystemBarUtils.applyBottomInsetPadding(mapContainer);
         btnTabList = findViewById(R.id.btnTabList);
         btnTabMap  = findViewById(R.id.btnTabMap);
 

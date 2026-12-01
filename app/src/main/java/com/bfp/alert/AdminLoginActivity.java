@@ -43,7 +43,14 @@ public class AdminLoginActivity extends AppCompatActivity {
         EditText etPassword = findViewById(R.id.etPassword);
         btnLogin   = findViewById(R.id.btnLogin);
         Button   btnDismiss = findViewById(R.id.btnDismiss);
+        TextView tvForgotPassword = findViewById(R.id.tvForgotPassword);
         tvError    = findViewById(R.id.tvLoginError);
+
+        if (tvForgotPassword != null) {
+            tvForgotPassword.setOnClickListener(v ->
+                    PasswordResetHelper.showResetDialog(
+                            this, mAuth, etEmail.getText().toString()));
+        }
 
         btnDismiss.setOnClickListener(v -> {
             finish();

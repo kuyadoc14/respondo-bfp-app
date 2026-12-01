@@ -125,7 +125,21 @@
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
         android:inputType="textPassword"
-        android:layout_marginBottom="12dp"/>
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/tvAuthForgotPassword"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:text="Forgot Password?"
+        android:textColor="@color/primary"
+        android:textSize="12.5sp"
+        android:textStyle="bold"
+        android:paddingTop="4dp"
+        android:paddingBottom="8dp"
+        android:clickable="true"
+        android:focusable="true"/>
 
     <!-- Error message -->
     <TextView

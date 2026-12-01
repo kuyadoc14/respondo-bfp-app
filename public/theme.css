@@ -434,6 +434,89 @@ button {
   display: block;
 }
 
+.login-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+
+.btn-forgot-link {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 0;
+  transition: color var(--transition-fast);
+}
+
+.btn-forgot-link:hover {
+  color: var(--color-urgent);
+  text-decoration: underline;
+}
+
+.btn-reset-send {
+  width: 100%;
+  height: 42px;
+  margin-top: 6px;
+  background: var(--color-urgent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-reset-send:hover {
+  background: var(--color-urgent-hover);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+}
+
+.btn-reset-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-reset-back {
+  width: 100%;
+  height: 38px;
+  margin-top: 8px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-reset-back:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+#loginSuccess {
+  display: none;
+  color: #6ee7b7;
+  background: var(--color-resolved-dim);
+  border: 1px solid var(--color-resolved-border);
+  border-left: 3px solid var(--color-resolved);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  margin-top: 14px;
+  padding: 10px 13px;
+  line-height: 1.4;
+}
+
+#loginSuccess.show {
+  display: block;
+}
+
 .login-footer {
   margin-top: 24px;
   padding-top: 18px;

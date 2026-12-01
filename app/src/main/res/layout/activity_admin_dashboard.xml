@@ -12,88 +12,142 @@
         android:id="@+id/headerLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:background="@color/primary"
-        android:gravity="center_vertical"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:paddingTop="20dp"
-        android:paddingBottom="20dp">
+        android:paddingTop="14dp"
+        android:paddingBottom="18dp">
 
-        <!-- Back button -->
-        <ImageButton
-            android:id="@+id/btnBack"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:layout_marginEnd="12dp"
-            android:background="@drawable/bg_icon_circle_white"
-            android:contentDescription="Back"
-            android:padding="10dp"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_back"
-            android:clickable="true"
-            android:focusable="true"
-            android:stateListAnimator="@animator/btn_press_scale"/>
-
+        <!-- Top Navigation & Actions Row -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Back button -->
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_icon_circle_white"
+                android:contentDescription="Back"
+                android:padding="9dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_back"
+                android:clickable="true"
+                android:focusable="true"
+                android:stateListAnimator="@animator/btn_press_scale"/>
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="BFP Dashboard"
-                android:textColor="@color/white"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:singleLine="true"
-                android:ellipsize="end"/>
-
-            <TextView
-                android:id="@+id/tvAlertCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="No active alerts"
+                android:layout_weight="1"
+                android:text="RESPONDO BFP"
                 android:textColor="#FFD7D7"
-                android:textSize="12sp"
-                android:layout_marginTop="2dp"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12"
                 android:singleLine="true"
                 android:ellipsize="end"/>
+
+            <!-- Manage First Aid pill button -->
+            <LinearLayout
+                android:id="@+id/btnManageFirstAid"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_header_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="11dp"
+                android:paddingEnd="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Manage First Aid"
+                android:stateListAnimator="@animator/btn_press_scale">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="5dp"
+                    android:src="@drawable/ic_managefirstaid"
+                    android:scaleType="fitCenter"
+                    app:tint="@color/white"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="First Aid"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnAdminLogout"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:text="Log Out"
+                android:textSize="12sp"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:background="@drawable/bg_header_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:stateListAnimator="@animator/btn_press_scale"/>
 
         </LinearLayout>
 
-        <!-- First Aid icon button -->
-        <ImageButton
-            android:id="@+id/btnManageFirstAid"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_icon_circle_white"
-            android:contentDescription="Manage First Aid"
-            android:padding="8dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_managefirstaid"
-            android:clickable="true"
-            android:focusable="true"
-            android:stateListAnimator="@animator/btn_press_scale"/>
+        <!-- Hero Title & Live Alert Status -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="14dp">
 
-        <TextView
-            android:id="@+id/btnAdminLogout"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:text="Log Out"
-            android:textSize="13sp"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:background="@drawable/bg_header_pill"
-            android:clickable="true"
-            android:focusable="true"
-            android:stateListAnimator="@animator/btn_press_scale"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="BFP Dashboard"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:letterSpacing="-0.01"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <View
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_icon_circle_legitwhite"/>
+
+                <TextView
+                    android:id="@+id/tvAlertCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="No active alerts"
+                    android:textColor="#FFE4E4"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold"
+                    android:singleLine="true"
+                    android:ellipsize="end"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
 
     </LinearLayout>
 

@@ -76,6 +76,11 @@ public class AdminDashboardFragment extends Fragment implements OnMapReadyCallba
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.activity_admin_dashboard, container, false);
 
+        // Apply system bar insets immediately so the header never jumps during async auth checks
+        SystemBarUtils.applyTopInsetPadding(view.findViewById(R.id.headerLayout));
+        SystemBarUtils.applyBottomInsetPadding(view.findViewById(R.id.recyclerView));
+        SystemBarUtils.applyBottomInsetPadding(view.findViewById(R.id.mapContainer));
+
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
             ((MainActivity) requireActivity()).openAdminLogin();
             return view;
@@ -112,10 +117,6 @@ public class AdminDashboardFragment extends Fragment implements OnMapReadyCallba
         tvAlertCount = view.findViewById(R.id.tvAlertCount);
         recyclerView = view.findViewById(R.id.recyclerView);
         mapContainer = view.findViewById(R.id.mapContainer);
-
-        SystemBarUtils.applyTopInsetPadding(view.findViewById(R.id.headerLayout));
-        SystemBarUtils.applyBottomInsetPadding(recyclerView);
-        SystemBarUtils.applyBottomInsetPadding(mapContainer);
         btnTabList = view.findViewById(R.id.btnTabList);
         btnTabMap = view.findViewById(R.id.btnTabMap);
 

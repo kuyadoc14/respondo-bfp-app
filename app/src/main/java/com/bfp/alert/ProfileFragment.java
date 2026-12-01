@@ -179,8 +179,6 @@ public class ProfileFragment extends Fragment {
                     });
                 });
 
-        adminLoginOverlay.setOnClickListener(v -> hideAdminLoginPopup());
-
         return view;
     }
 
@@ -392,11 +390,18 @@ public class ProfileFragment extends Fragment {
         TextView tabRegister = sheet.findViewById(R.id.tabRegister);
         EditText etEmail = sheet.findViewById(R.id.etAuthEmail);
         EditText etPassword = sheet.findViewById(R.id.etAuthPassword);
+        TextView tvForgotPassword = sheet.findViewById(R.id.tvAuthForgotPassword);
         TextView tvError = sheet.findViewById(R.id.tvAuthError);
         MaterialButton btnSubmit = sheet.findViewById(R.id.btnAuthSubmit);
         MaterialButton btnCancel = sheet.findViewById(R.id.btnAuthCancel);
 
         final boolean[] isRegister = {false};
+
+        if (tvForgotPassword != null) {
+            tvForgotPassword.setOnClickListener(v ->
+                    PasswordResetHelper.showResetDialog(
+                            requireContext(), FirebaseAuth.getInstance(), etEmail.getText().toString()));
+        }
 
         tabSignIn.setOnClickListener(v -> {
             isRegister[0] = false;
@@ -405,6 +410,7 @@ public class ProfileFragment extends Fragment {
             tabRegister.setTextColor(getResources().getColor(R.color.text_secondary));
             tabRegister.setBackground(null);
             btnSubmit.setText("Sign In");
+            if (tvForgotPassword != null) tvForgotPassword.setVisibility(View.VISIBLE);
             tvError.setVisibility(View.GONE);
         });
 
@@ -415,6 +421,7 @@ public class ProfileFragment extends Fragment {
             tabSignIn.setTextColor(getResources().getColor(R.color.text_secondary));
             tabSignIn.setBackground(null);
             btnSubmit.setText("Create Account");
+            if (tvForgotPassword != null) tvForgotPassword.setVisibility(View.GONE);
             tvError.setVisibility(View.GONE);
         });
 
@@ -533,7 +540,14 @@ public class ProfileFragment extends Fragment {
         EditText etPassword = loginView.findViewById(R.id.etPassword);
         MaterialButton btnLogin = loginView.findViewById(R.id.btnLogin);
         MaterialButton btnDismiss = loginView.findViewById(R.id.btnDismiss);
+        TextView tvForgotPassword = loginView.findViewById(R.id.tvForgotPassword);
         TextView tvError = loginView.findViewById(R.id.tvLoginError);
+
+        if (tvForgotPassword != null) {
+            tvForgotPassword.setOnClickListener(v ->
+                    PasswordResetHelper.showResetDialog(
+                            requireContext(), mAuth, etEmail.getText().toString()));
+        }
 
         btnDismiss.setOnClickListener(v -> hideAdminLoginPopup());
 

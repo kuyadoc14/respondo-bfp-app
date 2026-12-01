@@ -70,6 +70,7 @@ public class SosFragment extends Fragment {
     private static final String KEY_ALERT = "activeAlertId";
     private static final String KEY_USER  = "userId";
     private static final String KEY_HANDS_FREE = "handsFreeVoiceEnabled";
+    private static final String KEY_HANDS_FREE_PROMPTED = "handsFreePromptShown";
     private static final int REQUEST_MIC_MANUAL = 200;
     private static final int REQUEST_MIC_HANDS_FREE = 201;
 
@@ -115,6 +116,7 @@ public class SosFragment extends Fragment {
     private View         btnOpenReport;
     private SwitchMaterial switchHandsFree;
     private VoiceAssistantDialog voiceAssistantDialog;
+    private AlertDialog handsFreePromptDialog;
     private boolean suppressHandsFreeListener;
 
     // BLE
@@ -409,6 +411,9 @@ public class SosFragment extends Fragment {
         super.onResume();
         updateBleBadgeUI(null);
         syncWithFirestore();
+        if (maybePromptHandsFreeOnFirstLaunch()) {
+            return;
+        }
         if (isHandsFreeEnabled()) {
             if (ContextCompat.checkSelfPermission(
                     requireContext(),
@@ -1183,7 +1188,36 @@ public class SosFragment extends Fragment {
     private boolean isHandsFreeEnabled() {
         return requireContext()
                 .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getBoolean(KEY_HANDS_FREE, true);
+                .getBoolean(KEY_HANDS_FREE, false);
+    }
+
+    private boolean maybePromptHandsFreeOnFirstLaunch() {
+        if (!isAdded() || getContext() == null) return false;
+        SharedPreferences prefs = requireContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (prefs.getBoolean(KEY_HANDS_FREE_PROMPTED, false) || prefs.contains(KEY_HANDS_FREE)) {
+            return false;
+        }
+        if (handsFreePromptDialog != null && handsFreePromptDialog.isShowing()) {
+            return true;
+        }
+
+        handsFreePromptDialog = new AlertDialog.Builder(requireContext())
+                .setTitle("Hands-Free Voice Mode")
+                .setMessage("Would you like to turn on hands-free mode? It keeps the voice assistant listening so you can trigger SOS by voice.")
+                .setCancelable(false)
+                .setPositiveButton("Yes, Turn On", (dialog, which) -> {
+                    prefs.edit().putBoolean(KEY_HANDS_FREE_PROMPTED, true).apply();
+                    setHandsFreeSwitchChecked(true);
+                    enableHandsFreeMode();
+                })
+                .setNegativeButton("No, Keep Off", (dialog, which) -> {
+                    prefs.edit().putBoolean(KEY_HANDS_FREE_PROMPTED, true).apply();
+                    setHandsFreeEnabled(false);
+                    setHandsFreeSwitchChecked(false);
+                })
+                .create();
+        handsFreePromptDialog.show();
+        return true;
     }
 
     private void setHandsFreeEnabled(boolean enabled) {
