@@ -675,6 +675,18 @@ public class SosFragment extends Fragment {
 
     private void dispatchAlertWithLocation(double lat, double lng, String role, String incidentNotes) {
         if (!isAdded() || getContext() == null) return;
+        if (!BicolRegionGeofence.isInsideBicolRegion(lat, lng)) {
+            sLastSosDispatchTime = 0;
+            resetSOSButtonToIdle();
+            String msg = BicolRegionGeofence.OUTSIDE_REGION_NOTICE
+                    + String.format(java.util.Locale.US, "\n\nDetected coordinates: %.5f, %.5f", lat, lng);
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(BicolRegionGeofence.OUTSIDE_REGION_TITLE)
+                    .setMessage(msg)
+                    .setPositiveButton("OK", null)
+                    .show();
+            return;
+        }
         sLastSosDispatchTime = System.currentTimeMillis();
         String userId = getOrCreateUserId();
 

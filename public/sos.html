@@ -1648,6 +1648,21 @@
       document.getElementById("locationRequiredModal").classList.remove("active");
     }
 
+    const BICOL_REGION_BOUNDS = {
+      minLat: 11.70,
+      maxLat: 14.50,
+      minLng: 122.30,
+      maxLng: 124.50
+    };
+
+    function isInsideBicolRegion(lat, lng) {
+      return typeof lat === "number" && typeof lng === "number"
+        && !Number.isNaN(lat) && !Number.isNaN(lng)
+        && !(lat === 0 && lng === 0)
+        && lat >= BICOL_REGION_BOUNDS.minLat && lat <= BICOL_REGION_BOUNDS.maxLat
+        && lng >= BICOL_REGION_BOUNDS.minLng && lng <= BICOL_REGION_BOUNDS.maxLng;
+    }
+
     function retryLocationAndSendSOS() {
       closeLocationModal();
       sendSOSAlert();
@@ -1676,6 +1691,12 @@
             userCoords = null;
             setIdleState();
             openLocationModal("Unable to detect valid GPS coordinates. Please make sure Location / GPS is turned on and try again.");
+            return;
+          }
+          if (!isInsideBicolRegion(freshCoords.lat, freshCoords.lng)) {
+            userCoords = freshCoords;
+            setIdleState();
+            openLocationModal(`SOS not sent: This system is limited to the Bicol Region (Region V) only. Your current location (${freshCoords.lat.toFixed(5)}, ${freshCoords.lng.toFixed(5)}) is outside the Bicol Region coverage area.`);
             return;
           }
           userCoords = freshCoords;
@@ -1708,6 +1729,11 @@
       if (!isValidCoords(userCoords)) {
         setIdleState();
         openLocationModal("Location coordinates are required before sending an SOS alert. Please turn on Location / GPS and try again.");
+        return;
+      }
+      if (!isInsideBicolRegion(userCoords.lat, userCoords.lng)) {
+        setIdleState();
+        openLocationModal(`SOS not sent: This system is limited to the Bicol Region (Region V) only. Your current location (${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)}) is outside the Bicol Region coverage area.`);
         return;
       }
 
